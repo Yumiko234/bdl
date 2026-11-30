@@ -534,6 +534,7 @@ html.dark[data-event-theme="halloween"] {
   .hw-bat--desktop,
   .hw-pumpkin--desktop,
   .noel--desktop { display: none !important; }
+  .evt-overlay { display: none !important; }
 }
 
 /* Supprimer les mouvements si l'utilisateur le préfère */

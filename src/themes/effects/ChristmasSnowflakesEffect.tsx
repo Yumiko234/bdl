@@ -1,4 +1,3 @@
-import { spawnItsTime } from "./christmasClickEffect";
 
 const FLAKES = [
   { left: "3%",  dur: 8,  delay: 0   },
@@ -27,7 +26,6 @@ export function ChristmasSnowflakesEffect() {
         <div
           key={i}
           aria-hidden="true"
-          onClick={(e) => spawnItsTime(e.clientX, e.clientY)}
           style={{
             position: "absolute",
             top: "-40px",
@@ -41,8 +39,6 @@ export function ChristmasSnowflakesEffect() {
             animationIterationCount: "infinite",
             animationDelay: `${f.delay}s`,
             userSelect: "none",
-            pointerEvents: "auto",
-            cursor: "pointer",
           }}
         >
           {SYMBOLS[i % SYMBOLS.length]}

@@ -527,6 +527,9 @@ html.dark[data-event-theme="halloween"] {
   100% { transform: scale(1); }
 }
 
+/* Les décorations ne capturent jamais les clics */
+.evt-overlay * { pointer-events: none !important; }
+
 /* Masquer les particules supplémentaires sur mobile */
 @media (max-width: 640px) {
   .pink-particle--desktop,

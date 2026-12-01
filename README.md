@@ -150,7 +150,7 @@ src/
 │   ├── legals/                 Mentions légales, CGU, confidentialité
 │   └── profile/               Profil utilisateur + suivi des actions
 ├── components/
-│   ├── admin/                 22 modules de la console d'administration
+│   ├── admin/                 35+ composants de la console d'administration
 │   ├── ui/                    Composants shadcn/ui
 │   ├── legal/                 Layout des pages légales
 │   ├── BdlQRCode.tsx              QR code stylisé avec logo BDL (utilisé JO + certificats)
@@ -163,7 +163,8 @@ src/
 │   ├── useSEO.ts              Meta tags dynamiques (title, og:*, twitter:*, canonical)
 │   ├── use-mobile.ts
 │   └── use-toast.ts
-├── lib/                       utils.ts (cn), sanitize.ts (DOMPurify)
+├── themes/                    Thèmes saisonniers (EventThemeOverlay, catalogue, effets)
+├── lib/                       utils.ts (cn), sanitize.ts (DOMPurify), roles.ts
 ├── integrations/supabase/     client.ts + types générés
 └── App.tsx                    Déclaration des routes
 public/
@@ -211,7 +212,7 @@ Principales tables : `profiles`, `user_roles`, `bdl_members`,
 `surveys` / `survey_questions` / `survey_options` / `survey_responses`,
 `support_tickets` / `support_messages`, `conferences`, `bdl_certificates`,
 `president_message`, `establishment_info`, `contact_info`, `bdl_content`,
-`footer_content`, `global_banners`, `maintenance_mode`, `audience_requests`,
+`site_content`, `global_banners`, `maintenance_mode`, `audience_requests`,
 `class_forums` / `forum_messages`.
 
 ---

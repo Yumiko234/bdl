@@ -1,8 +1,8 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 import LegalPageLayout, { LegalTocEntry } from "@/components/legal/LegalPageLayout";
-import { LegalSection, TodoNote, CheckNote } from "@/components/legal/LegalSection";
+import { LegalSection, CheckNote } from "@/components/legal/LegalSection";
+import { useSEO } from "@/hooks/useSEO";
 import {
   Table,
   TableBody,
@@ -30,9 +30,11 @@ const TOC: LegalTocEntry[] = [
 ];
 
 const Confidentialite = () => {
-  useEffect(() => {
-    document.title = "Politique de confidentialité – Bureau des Lycéens";
-  }, []);
+  useSEO({
+    title: "Politique de confidentialité – Bureau des Lycéens",
+    description: "Politique de confidentialité et de protection des données personnelles du BDL Saint-André.",
+    url: "/legal/confidentialite",
+  });
 
   return (
     <LegalPageLayout

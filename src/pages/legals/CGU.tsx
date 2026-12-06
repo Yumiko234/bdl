@@ -1,8 +1,8 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FileText } from "lucide-react";
 import LegalPageLayout, { LegalTocEntry } from "@/components/legal/LegalPageLayout";
-import { LegalSection, TodoNote } from "@/components/legal/LegalSection";
+import { LegalSection } from "@/components/legal/LegalSection";
+import { useSEO } from "@/hooks/useSEO";
 
 const LAST_UPDATED = "15 octobre 2026"; // [À COMPLÉTER] mettre à jour à chaque modification
 
@@ -23,9 +23,11 @@ const TOC: LegalTocEntry[] = [
 ];
 
 const CGU = () => {
-  useEffect(() => {
-    document.title = "Conditions Générales d'Utilisation – Bureau des Lycéens";
-  }, []);
+  useSEO({
+    title: "Conditions Générales d'Utilisation – Bureau des Lycéens",
+    description: "Modalités et conditions d'accès au site du Bureau des Lycéens du Lycée Saint-André.",
+    url: "/legal/cgu",
+  });
 
   return (
     <LegalPageLayout

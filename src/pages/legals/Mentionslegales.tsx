@@ -1,8 +1,8 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Scale } from "lucide-react";
 import LegalPageLayout, { LegalTocEntry } from "@/components/legal/LegalPageLayout";
-import { LegalSection, TodoNote } from "@/components/legal/LegalSection";
+import { LegalSection } from "@/components/legal/LegalSection";
+import { useSEO } from "@/hooks/useSEO";
 import {
   Table,
   TableBody,
@@ -27,9 +27,11 @@ const TOC: LegalTocEntry[] = [
 ];
 
 const MentionsLegales = () => {
-  useEffect(() => {
-    document.title = "Mentions légales – Bureau des Lycéens";
-  }, []);
+  useSEO({
+    title: "Mentions légales – Bureau des Lycéens",
+    description: "Mentions légales du site officiel du Bureau des Lycéens du Lycée Saint-André.",
+    url: "/legal/mentions-legales",
+  });
 
   return (
     <LegalPageLayout

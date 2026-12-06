@@ -5,8 +5,9 @@ import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/ca
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
-import { AlertCircle } from "lucide-react"; // ✅ Import ajouté
+import { AlertCircle } from "lucide-react";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
+import { useSEO } from "@/hooks/useSEO";
 
 interface JournalEntry {
   id: string;
@@ -18,13 +19,17 @@ interface JournalEntry {
 }
 
 const JOBDL = () => {
+  useSEO({
+    title: "Journal Officiel – Bureau des Lycéens",
+    description: "Décrets, règlements et communications officielles du Bureau des Lycéens du Lycée Saint-André.",
+    url: "/jo",
+  });
   const [entries, setEntries] = useState<JournalEntry[]>([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [filteredEntries, setFilteredEntries] = useState<JournalEntry[]>([]);
 
   useEffect(() => {
     const loadEntries = async () => {
-      document.title = "Journal Officiel – Bureau des Lycéens";
       const { data, error } = await supabase
         .from("official_journal")
         .select("id,title,nor_number,publication_date,author_name,author_role")

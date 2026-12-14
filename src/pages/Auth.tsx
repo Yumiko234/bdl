@@ -63,7 +63,7 @@ const Auth = () => {
 
   useEffect(() => {
     if (user) {
-      navigate('/intranet');
+      navigate('/profile');
     }
   }, [user, navigate]);
 
@@ -71,7 +71,7 @@ const Auth = () => {
     e.preventDefault();
     const { error } = await signIn(loginCredentials.email, loginCredentials.password);
     if (!error) {
-      navigate('/intranet');
+      navigate('/profile');
     }
   };
 

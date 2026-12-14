@@ -37,7 +37,7 @@ const Cloture = () => {
                     Pour toute demande administrative ou renseignement concernant la vie lycéenne, merci de vous rapprocher directement de la Vie Scolaire ou de l'équipe actuelle au sein de l'établissement.
                   </p>
                   <p className="text-base text-muted-foreground">
-                    Vous pouvez télécharger vos données personneles depuis votre espace personnel.
+                    Vous pouvez télécharger vos données personnelles depuis votre espace personnel.
                   </p>
                 </CardContent>
               </Card>

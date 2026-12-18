@@ -63,19 +63,6 @@ const Confidentialite = () => {
             </a>
           </p>
         </div>
-        <div className="rounded-lg border border-border bg-muted/30 p-5 space-y-1">
-          <p className="font-semibold text-foreground">
-             Délégué à la Protection des Données (DPO)
-          </p>
-          <p>Alexandre LEJAL
-          </p>
-          <p>
-            Contact :{" "}
-            <a href="mailto:admin@bdl-saintandre.fr">
-              admin@bdl-saintandre.fr
-            </a>
-          </p>
-        </div>
       </LegalSection>
 
       <LegalSection id="collecte" title="2. Quelles données collectons-nous ?">
@@ -204,7 +191,7 @@ const Confidentialite = () => {
         <p>Vos données sont destinées :</p>
         <ul className="list-disc pl-5 space-y-1.5">
             <li>
-                au Délégué à la Protection des Données, Gestionnaire du Site, actuellement Alexandre LEJAL ; 
+                à l'administrateur du Site, Maël VICQ ;
             </li>
           <li>
             aux membres habilités du BDL disposant d'un accès exécutif

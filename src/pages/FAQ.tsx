@@ -355,7 +355,7 @@ const faqCategories: FaqCategory[] = [
           Vos données sont gérées par le Bureau des Lycéens dans le respect du RGPD. Elles sont hébergées
           sur des serveurs sécurisés (infrastructure européenne) et ne sont jamais revendues à des tiers.
           Consultez notre <L to="/legal/confidentialite">Politique de Confidentialité</L> pour tous les
-          détails, ou contactez notre Délégué à la Protection des Données via
+          détails, ou contactez l'administrateur du Site via
           le <L to="/contact">formulaire de contact</L>.
         </>,
       },

@@ -58,7 +58,7 @@ const DevelopersHub = () => {
               <Link
                 key={dev.slug}
                 to={`/developers/${dev.slug}`}
-                className="dev-select-card group relative rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-8 flex flex-col items-center text-center gap-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-black/20 dark:hover:border-white/20"
+                className={`dev-select-card group relative rounded-2xl border border-black/10 dark:border-white/10 bg-black/[0.02] dark:bg-white/[0.03] p-8 flex flex-col items-center text-center gap-4 transition-all duration-300 hover:-translate-y-1.5 hover:border-black/20 dark:hover:border-white/20 ${dev.departedOn ? "grayscale opacity-60" : ""}`}
                 style={{ ["--dev-accent" as string]: dev.accent }}
               >
                 <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 dev-select-glow" />
@@ -80,6 +80,9 @@ const DevelopersHub = () => {
                     <p className="font-mono text-xs text-slate-500">{dev.handle}</p>
                   )}
                   <p className="text-sm text-slate-600 dark:text-slate-400">{dev.role}</p>
+                  {dev.departedOn && (
+                    <p className="text-xs text-slate-500 dark:text-slate-500 italic">A quitté l'aventure le {dev.departedOn}.</p>
+                  )}
                 </div>
 
                 <div

@@ -18,6 +18,10 @@ import { useAuth } from "./hooks/useAuth";
 const Cloture = lazy(() => import("./pages/Cloture"));
 const Auth    = lazy(() => import("./pages/Auth"));
 const Profile = lazy(() => import("./pages/profile/Profile"));
+const Legal            = lazy(() => import("./pages/legals/Legal"));
+const CGU              = lazy(() => import("./pages/legals/CGU"));
+const MentionsLegales  = lazy(() => import("./pages/legals/Mentionslegales"));
+const Confidentialite  = lazy(() => import("./pages/legals/Confidentialite"));
 
 const Index            = lazy(() => import("./pages/Index"));
 const Etablissement    = lazy(() => import("./pages/Etablissement"));
@@ -46,10 +50,6 @@ const Confirm          = lazy(() => import("./pages/Confirm"));
 const ResetPassword    = lazy(() => import("./pages/ResetPassword"));
 const ProfileBDLSuivi  = lazy(() => import("./pages/profile/ProfileBDLSuivi"));
 const NotFound         = lazy(() => import("./pages/NotFound"));
-const Legal            = lazy(() => import("./pages/legals/Legal"));
-const CGU              = lazy(() => import("./pages/legals/CGU"));
-const MentionsLegales  = lazy(() => import("./pages/legals/Mentionslegales"));
-const Confidentialite  = lazy(() => import("./pages/legals/Confidentialite"));
 const DevelopersHub    = lazy(() => import("./pages/developers/DevelopersHub"));
 const DeveloperProfile = lazy(() => import("./pages/developers/DeveloperProfile"));
 
@@ -150,6 +150,11 @@ const App = () => {
                     <Route path="/cloture" element={<Cloture />} />
                     <Route path="/auth" element={<Auth />} />
                     <Route path="/profile" element={<Profile />} />
+
+                    <Route path="/legal" element={<Legal />} />
+                    <Route path="/legal/cgu" element={<CGU />} />
+                    <Route path="/legal/mentions-legales" element={<MentionsLegales />} />
+                    <Route path="/legal/confidentialite" element={<Confidentialite />} />
 
                     {/* Toutes les autres routes redirigent vers la page de clôture */}
                     <Route path="*" element={<Navigate to="/cloture" replace />} />

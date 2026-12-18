@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -29,16 +30,18 @@ const Cloture = () => {
             <div className="max-w-4xl mx-auto">
               <Card className="shadow-card border-2 border-primary/20">
                 <CardContent className="p-12 text-center space-y-6">
-                  <h2 className="text-3xl font-bold">Fermeture définitive de la plateforme numérique</h2>
-                  <p className="text-lg text-muted-foreground leading-relaxed">
-                    L'ensemble des services en ligne, des espaces membres et des publications du site du Bureau des Lycéens ont été clôturés.
-                  </p>
+                  <h2 className="text-2xl font-bold">Fermeture définitive de la plateforme</h2>
                   <p className="text-base text-muted-foreground">
-                    Pour toute demande administrative ou renseignement concernant la vie lycéenne, merci de vous rapprocher directement de la Vie Scolaire ou de l'équipe actuelle au sein de l'établissement.
+                    En cas de problème, veuillez contacter l'administrateur système à l'adresse{" "}
+                    <a href="mailto:hello@mymvweb.fr" className="text-primary underline underline-offset-2">
+                      hello@mymvweb.fr
+                    </a>.
                   </p>
-                  <p className="text-base text-muted-foreground">
-                    Vous pouvez télécharger vos données personnelles depuis votre espace personnel.
-                  </p>
+                  <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground pt-2">
+                    <Link to="/legal/mentions-legales" className="underline underline-offset-2 hover:text-foreground">Mentions légales</Link>
+                    <Link to="/legal/confidentialite" className="underline underline-offset-2 hover:text-foreground">Politique de confidentialité</Link>
+                    <Link to="/legal/cgu" className="underline underline-offset-2 hover:text-foreground">CGU</Link>
+                  </div>
                 </CardContent>
               </Card>
             </div>

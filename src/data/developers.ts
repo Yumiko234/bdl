@@ -36,6 +36,7 @@ export interface Developer {
   quote?: string; // citation / punchline signature
   terminalBoot?: string[]; // lignes façon "boot" de terminal dans le hero
   socials?: Socials;
+  departedOn?: string; // date de départ de l'équipe, affichée en grisé sur le hub
 }
 
 export const developers: Developer[] = [
@@ -105,6 +106,7 @@ export const developers: Developer[] = [
       email: "admin@bdl-saintandre.fr",
       instagram: "https://instagram.com/al.lejal",
     },
+    departedOn: "1er décembre 2026",
   },
   {
     slug: "mael-vicq",

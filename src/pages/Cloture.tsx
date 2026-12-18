@@ -32,7 +32,17 @@ const Cloture = () => {
                 <CardContent className="p-12 text-center space-y-6">
                   <h2 className="text-2xl font-bold">Fermeture définitive de la plateforme</h2>
                   <p className="text-base text-muted-foreground">
-                    En cas de problème, veuillez contacter l'administrateur système à l'adresse{" "}
+                    L'ensemble des services en ligne, des espaces membres et des publications du site ont été clôturés.
+                  </p>
+                  <p className="text-base text-muted-foreground">
+                    Pour toute demande administrative concernant la vie lycéenne, merci de vous rapprocher de la Vie Scolaire ou de l'équipe actuelle de l'établissement.
+                  </p>
+                  <p className="text-base text-muted-foreground">
+                    Vous pouvez télécharger vos données personnelles depuis votre{" "}
+                    <Link to="/profile" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">
+                      espace personnel
+                    </Link>
+                    . En cas de problème, contactez l'administrateur système à l'adresse{" "}
                     <a href="mailto:hello@mymvweb.fr" className="text-primary underline underline-offset-2">
                       hello@mymvweb.fr
                     </a>.

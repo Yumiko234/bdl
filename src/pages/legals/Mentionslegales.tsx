@@ -107,14 +107,6 @@ const MentionsLegales = () => {
         <p>Conception, développement et maintenance technique du Site :</p>
         <div className="rounded-lg border border-border bg-muted/30 p-5 space-y-5">
           <div>
-            <p className="font-semibold text-foreground">Alexandre Lejal</p>
-            <p className="text-sm text-muted-foreground">Fondateur &amp; consultant</p>
-            <div className="flex gap-4 mt-1 text-sm">
-              <a href="https://fr.linkedin.com/in/alexandre-lejal" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">LinkedIn</a>
-              <Link to="/developers/alexandre-lejal" className="hover:text-accent transition-colors">Profil développeur →</Link>
-            </div>
-          </div>
-          <div>
             <p className="font-semibold text-foreground">Maël Vicq</p>
             <p className="text-sm text-muted-foreground">Développeur web — co-mainteneur</p>
             <div className="flex gap-4 mt-1 text-sm">

@@ -92,6 +92,10 @@ export const developers: Developer[] = [
         description:
           "Présent en tant que consultant auprès du Bureau et l'exécutif pour les conseiller.",
       },
+      {
+        date: "1er décembre 2026",
+        title: "A quitté l'aventure",
+      },
     ],
     quote: "« Là où nait l'ambition, s'élève la grandeur » ; c'est de moi !",
     terminalBoot: [

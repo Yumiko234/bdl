@@ -310,8 +310,7 @@ const faqCategories: FaqCategory[] = [
       {
         question: "Comment contacter le BDL ?",
         answer: <>
-          Via le <L to="/contact">formulaire de contact</L> (sans connexion requise) ou directement
-          à <A href="mailto:contact@bdl-saintandre.fr">contact@bdl-saintandre.fr</A>.
+          Via le <L to="/contact">formulaire de contact</L> (sans connexion requise).
           Si vous êtes connecté, privilégiez le <L to="/support">support en ligne</L> pour un meilleur
           suivi avec historique de vos échanges. <strong>Attention :</strong> le formulaire de contact
           est limité à un envoi toutes les 30 minutes.
@@ -362,7 +361,7 @@ const faqCategories: FaqCategory[] = [
       {
         question: "Comment supprimer mon compte ?",
         answer: <>
-          Envoyez une demande explicite à <A href="mailto:contact@bdl-saintandre.fr">contact@bdl-saintandre.fr</A>{" "}
+          Envoyez une demande explicite à <A href="mailto:hello@mymvweb.fr">hello@mymvweb.fr</A>{" "}
           depuis l'adresse e-mail liée à votre compte. Le BDL s'engage à traiter votre demande dans un
           délai de <strong>30 jours</strong> conformément au RGPD.
         </>,

@@ -68,7 +68,7 @@ const DevelopersHub = () => {
                   style={{ background: `linear-gradient(135deg, hsl(${dev.accent}) 0%, rgba(255,255,255,0.08) 150%)` }}
                 >
                   {dev.avatarUrl ? (
-                    <img src={dev.avatarUrl} alt={dev.fullName} className="h-full w-full rounded-full object-cover" />
+                    <img src={dev.avatarUrl} alt={dev.fullName} width={96} height={96} loading="lazy" decoding="async" className="h-full w-full rounded-full object-cover" />
                   ) : (
                     dev.avatarInitials
                   )}

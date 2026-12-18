@@ -271,6 +271,10 @@ const BDLHistory = () => {
                             <img
                               src={m.avatar_url}
                               alt={m.full_name}
+                              width={56}
+                              height={56}
+                              loading="lazy"
+                              decoding="async"
                               className="w-14 h-14 rounded-full object-cover flex-shrink-0 ring-2 ring-background group-hover:ring-accent transition-all"
                             />
                           ) : (

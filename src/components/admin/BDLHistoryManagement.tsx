@@ -78,9 +78,23 @@ export const BDLHistoryManagement = () => {
       if (error) throw error;
       setYears(data || []);
 
-      // Load members for each year
-      for (const year of data || []) {
-        await loadMembersForYear(year.id);
+      // Charger les membres de toutes les années en une seule requête groupée
+      const yearIds = (data || []).map((year) => year.id);
+      if (yearIds.length > 0) {
+        const { data: allMembers, error: membersError } = await supabase
+          .from("bdl_historical_members")
+          .select("*")
+          .in("year_id", yearIds)
+          .order("is_executive", { ascending: false })
+          .order("display_order", { ascending: true });
+
+        if (membersError) throw membersError;
+
+        const grouped: Record<string, Member[]> = {};
+        for (const member of allMembers || []) {
+          (grouped[member.year_id] ??= []).push(member);
+        }
+        setMembers(grouped);
       }
     } catch (error) {
       console.error("Error loading years:", error);

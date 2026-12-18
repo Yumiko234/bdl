@@ -89,7 +89,7 @@ const buildIcs = (events: CalendarEvent[]): string => {
 
   events.forEach((evt) => {
     lines.push("BEGIN:VEVENT");
-    lines.push(`UID:bdl-cal-${evt.id}@bdl-saintandre.fr`);
+    lines.push(`UID:bdl-cal-${evt.id}@mymvweb.fr`);
     lines.push(`SUMMARY:${icsEscape(evt.title)}`);
     lines.push(`DESCRIPTION:${icsEscape(stripHtml(evt.description))}`);
 

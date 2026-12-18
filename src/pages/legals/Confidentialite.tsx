@@ -56,12 +56,6 @@ const Confidentialite = () => {
           </p>
           <p>19 Rue Rapp, 68000 Colmar,Haut-Rhin, France
           </p>
-          <p>
-            Contact :{" "}
-            <a href="mailto:contact@bdl-saintandre.fr">
-              contact@bdl-saintandre.fr
-            </a>
-          </p>
         </div>
       </LegalSection>
 
@@ -375,8 +369,8 @@ const Confidentialite = () => {
         </ul>
         <p>
           Pour exercer ces droits, contactez-nous à{" "}
-          <a href="mailto:admin@bdl-saintandre.fr">
-            admin@bdl-saintandre.fr
+          <a href="mailto:hello@mymvweb.fr">
+            hello@mymvweb.fr
           </a>
           , en précisant votre identité. Une réponse vous sera apportée dans
           un délai maximum d'un mois.
@@ -406,12 +400,6 @@ const Confidentialite = () => {
         <div className="rounded-lg border border-border bg-muted/30 p-5 space-y-1">
           <p className="font-semibold text-foreground">
             Bureau des Lycéens — Lycée Saint-André
-          </p>
-          <p>
-            E-mail :{" "}
-            <a href="mailto:contact@bdl-saintandre.fr">
-              contact@bdl-saintandre.fr
-            </a>
           </p>
           <p>
             Voir aussi les <Link to="/legal/mentions-legales">Mentions légales</Link> et les{" "}

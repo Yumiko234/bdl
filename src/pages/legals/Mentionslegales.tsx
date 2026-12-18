@@ -62,9 +62,6 @@ const MentionsLegales = () => {
             <strong>Siège :</strong> 19 Rue Rapp, 68000 Colmar — Haut-Rhin, France
           </p>
           <p>
-            <strong>Adresse e-mail :</strong> contact@bdl-saintandre.fr
-          </p>
-          <p>
             <strong>Établissement de rattachement :</strong> Lycée
             Saint-André —{" "}
             <a href="https://www.st-andre.com" target="_blank" rel="noopener noreferrer">
@@ -89,9 +86,6 @@ const MentionsLegales = () => {
           </p>
           <p>
             <strong>Siège :</strong> 19 Rue Rapp, 68000 Colmar — Haut-Rhin, France
-          </p>
-          <p>
-            <strong>Adresse e-mail :</strong> presidente@bdl-saintandre.fr
           </p>
           <p>
             <strong>Établissement de rattachement :</strong> Lycée
@@ -199,8 +193,8 @@ const MentionsLegales = () => {
           Pour toute question relative à vos données personnelles ou pour
           exercer vos droits (accès, rectification, effacement, opposition,
           limitation, portabilité), vous pouvez contacter{" "}
-          <a href="mailto:contact@bdl-saintandre.fr">
-            contact@bdl-saintandre.fr
+          <a href="mailto:hello@mymvweb.fr">
+            hello@mymvweb.fr
           </a>
           .
         </p>
@@ -253,12 +247,6 @@ const MentionsLegales = () => {
         <div className="rounded-lg border border-border bg-muted/30 p-5 space-y-1">
           <p className="font-semibold text-foreground">
             Bureau des Lycéens — Lycée Saint-André
-          </p>
-          <p>
-            E-mail :{" "}
-            <a href="mailto:contact@bdl-saintandre.fr">
-              contact@bdl-saintandre.fr
-            </a>
           </p>
           <p>
             Instagram :{" "}

@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import logoBdlNoel from "@/assets/logo-bdl-noel.png";
+import faviconNoel32 from "@/assets/favicon-noel-32.png";
 import type {
   EventThemeContextValue,
   EventThemeId,
@@ -149,11 +149,23 @@ export function EventThemeProvider({ children }: Props) {
       .then(() => {});
   }, [store]);
 
-  // ── Re-resolve every minute so midnight transitions are picked up ───────────
+  // ── Re-resolve at midnight so day-based theme transitions are picked up ─────
+  // Un setTimeout programmé jusqu'au prochain minuit évite de re-render toute
+  // l'app consommant ce contexte 1440 fois/jour pour un seul cas utile (minuit).
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60_000);
-    return () => clearInterval(timer);
+    let timer: ReturnType<typeof setTimeout>;
+    const scheduleNextMidnight = () => {
+      const next = new Date();
+      next.setHours(24, 0, 1, 0); // 00:00:01 le lendemain
+      const delay = next.getTime() - Date.now();
+      timer = setTimeout(() => {
+        setNow(new Date());
+        scheduleNextMidnight();
+      }, delay);
+    };
+    scheduleNextMidnight();
+    return () => clearTimeout(timer);
   }, []);
 
   const resolved = useMemo(() => resolveActiveTheme(store, now), [store, now]);
@@ -173,7 +185,7 @@ export function EventThemeProvider({ children }: Props) {
       link.type = "image/png";
       document.head.appendChild(link);
     }
-    link.href = resolved.id === "noel" ? logoBdlNoel : DEFAULT_FAVICON;
+    link.href = resolved.id === "noel" ? faviconNoel32 : DEFAULT_FAVICON;
   }, [resolved.id]);
 
   const setMode = useCallback((mode: GlobalMode) => {

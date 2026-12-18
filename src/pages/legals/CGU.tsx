@@ -133,8 +133,8 @@ const CGU = () => {
         <p>
           L'Utilisateur est seul responsable de la confidentialité de ses
           identifiants de connexion et de toute activité réalisée depuis son
-          compte. Il s'engage à informer sans délai le BDL (
-          <a href="mailto:contact@bdl-saintandre.fr">contact@bdl-saintandre.fr</a>
+          compte. Il s'engage à informer sans délai l'administrateur du Site (
+          <a href="mailto:hello@mymvweb.fr">hello@mymvweb.fr</a>
           ) de toute utilisation non autorisée de son compte.
         </p>
 
@@ -152,7 +152,7 @@ const CGU = () => {
         <p>
           L'Utilisateur peut demander la suppression de son compte et de ses
           données à tout moment en écrivant à{" "}
-          <a href="mailto:contact@bdl-saintandre.fr">contact@bdl-saintandre.fr</a>
+          <a href="mailto:hello@mymvweb.fr">hello@mymvweb.fr</a>
           , sous réserve des durées de conservation légalement applicables
           (voir <Link to="/legal/confidentialite">Politique de confidentialité</Link>).
         </p>
@@ -354,12 +354,6 @@ const CGU = () => {
         <div className="rounded-lg border border-border bg-muted/30 p-5 space-y-1">
           <p className="font-semibold text-foreground">
             Bureau des Lycéens — Lycée Saint-André
-          </p>
-          <p>
-            E-mail :{" "}
-            <a href="mailto:contact@bdl-saintandre.fr">
-              contact@bdl-saintandre.fr
-            </a>
           </p>
           <p>
             Voir aussi les pages <Link to="/support">Support</Link> et{" "}

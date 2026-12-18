@@ -107,8 +107,8 @@ const Legal = () => {
                       </p>
                       <p className="text-sm text-muted-foreground">
                         Pour toute question ou demande d'exercice de vos droits, vous pouvez contacter l'administrateur du Site à l'adresse suivante :{" "}
-                        <a href="mailto:admin@bdl-saintandre.fr" className="text-primary font-medium underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">
-                          admin@bdl-saintandre.fr
+                        <a href="mailto:hello@mymvweb.fr" className="text-primary font-medium underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">
+                          hello@mymvweb.fr
                         </a>.
                       </p>
                     </div>

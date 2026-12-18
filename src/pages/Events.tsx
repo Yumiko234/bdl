@@ -37,7 +37,7 @@ function downloadICS(event: Event) {
   const pad = (n: number) => String(n).padStart(2, "0");
   const toDateStr = (iso: string) => iso.replace(/-/g, "");
   const stripHtml = (html: string) => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 500);
-  const uid = `bdl-${event.id}-${Date.now()}@bdl-saintandre.fr`;
+  const uid = `bdl-${event.id}-${Date.now()}@mymvweb.fr`;
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",

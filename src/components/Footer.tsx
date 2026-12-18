@@ -64,10 +64,6 @@ const Footer = () => {
                 className="block"
                 dangerouslySetInnerHTML={safeHtml('Lycée Saint-André')}
               />
-              <span
-                className="block text-secondary-foreground/60"
-                dangerouslySetInnerHTML={safeHtml('contact@bdl-saintandre.fr')}
-              />
               <a
                 href="https://www.instagram.com/bdllgsaintandre"
                 target="_blank"

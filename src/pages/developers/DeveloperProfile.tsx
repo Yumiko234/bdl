@@ -96,7 +96,7 @@ const DeveloperProfile = () => {
             style={{ background: `linear-gradient(135deg, hsl(${accent}), rgba(255,255,255,0.08) 160%)` }}
           >
             {dev.avatarUrl ? (
-              <img src={dev.avatarUrl} alt={dev.fullName} className="h-full w-full rounded-full object-cover" />
+              <img src={dev.avatarUrl} alt={dev.fullName} width={128} height={128} loading="lazy" decoding="async" className="h-full w-full rounded-full object-cover" />
             ) : (
               dev.avatarInitials
             )}

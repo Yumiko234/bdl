@@ -107,7 +107,6 @@ export const developers: Developer[] = [
     socials: {
       github: "https://github.com/Yumiko234",
       linkedin: "https://fr.linkedin.com/in/alexandre-lejal",
-      email: "admin@bdl-saintandre.fr",
       instagram: "https://instagram.com/al.lejal",
     },
     departedOn: "1er décembre 2026",

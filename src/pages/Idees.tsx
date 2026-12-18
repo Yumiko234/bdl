@@ -220,7 +220,7 @@ const Idees = () => {
             <div className="flex items-center justify-between">
               {!user && (
                 <p className="text-xs text-muted-foreground">
-                  <Link to="/auth" className="text-primary underline underline-offset-2">Connecte-toi</Link> pour suivre tes idées.
+                  <Link to="/auth" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">Connecte-toi</Link> pour suivre tes idées.
                 </p>
               )}
               <Button

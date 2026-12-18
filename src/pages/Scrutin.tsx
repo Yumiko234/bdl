@@ -581,7 +581,7 @@ const Scrutin = () => {
                   <CardContent className="p-6">
                     <p className="text-center text-muted-foreground">
                       Vous devez être connecté pour voter sur les scrutins.{" "}
-                      <a href="/auth" className="text-primary hover:underline font-semibold">
+                      <a href="/auth" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity font-semibold">
                         Se connecter
                       </a>
                     </p>

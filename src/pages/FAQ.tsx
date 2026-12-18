@@ -440,7 +440,7 @@ const FAQ = () => {
 
               <p className="text-center text-muted-foreground">
                 Vous ne trouvez pas la réponse à votre question ?{" "}
-                <Link to="/contact" className="text-primary font-semibold hover:underline">
+                <Link to="/contact" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity font-semibold">
                   Contactez-nous
                 </Link>
               </p>

@@ -97,7 +97,7 @@ const NotFound = () => {
               <p className="text-center text-sm text-muted-foreground flex items-center justify-center gap-1.5">
                 <MessageCircle className="h-4 w-4" />
                 Si vous pensez qu'il s'agit d'une erreur, contactez la{" "}
-                <Link to="/contact" className="text-primary underline underline-offset-2">
+                <Link to="/contact" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">
                   Secrétaire Générale
                 </Link>
                 .

@@ -286,7 +286,7 @@ const BDL = () => {
             <div className="container mx-auto px-4 text-center">
               <p className="text-sm text-muted-foreground">
                 Site officiel développé et maintenu par{" "}
-                <Link to="/developers" className="font-medium text-foreground hover:text-accent transition-colors underline-offset-4 hover:underline">
+                <Link to="/developers" className="font-medium text-foreground underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">
                   l'Équipe Technique du BDL
                 </Link>
               </p>

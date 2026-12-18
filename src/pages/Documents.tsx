@@ -251,7 +251,7 @@ const Documents = () => {
           <div className="container mx-auto px-4 text-center">
             <p className="text-lg text-muted-foreground">
               Une question sur le BDL, l'adhésion ou les clubs ?{" "}
-              <Link to="/faq" className="text-primary font-semibold hover:underline">
+              <Link to="/faq" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity font-semibold">
                 Consultez notre FAQ
               </Link>
             </p>

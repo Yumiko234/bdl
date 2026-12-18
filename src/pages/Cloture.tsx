@@ -43,14 +43,14 @@ const Cloture = () => {
                       espace personnel
                     </Link>
                     . En cas de problème, contactez l'administrateur système à l'adresse{" "}
-                    <a href="mailto:hello@mymvweb.fr" className="text-primary underline underline-offset-2">
+                    <a href="mailto:hello@mymvweb.fr" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">
                       hello@mymvweb.fr
                     </a>.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground pt-2">
-                    <Link to="/legal/mentions-legales" className="underline underline-offset-2 hover:text-foreground">Mentions légales</Link>
-                    <Link to="/legal/confidentialite" className="underline underline-offset-2 hover:text-foreground">Politique de confidentialité</Link>
-                    <Link to="/legal/cgu" className="underline underline-offset-2 hover:text-foreground">CGU</Link>
+                    <Link to="/legal/mentions-legales" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">Mentions légales</Link>
+                    <Link to="/legal/confidentialite" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">Politique de confidentialité</Link>
+                    <Link to="/legal/cgu" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">CGU</Link>
                   </div>
                 </CardContent>
               </Card>

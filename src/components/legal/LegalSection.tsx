@@ -16,7 +16,7 @@ export const LegalSection = ({ id, title, children }: LegalSectionProps) => (
     <h2 className="text-xl md:text-2xl font-bold text-foreground border-b border-border pb-3">
       {title}
     </h2>
-    <div className="space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed [&_strong]:text-foreground [&_strong]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-primary/80">
+    <div className="space-y-4 text-sm md:text-base text-muted-foreground leading-relaxed [&_strong]:text-foreground [&_strong]:font-semibold [&_a]:text-primary [&_a]:underline [&_a]:decoration-dotted [&_a]:underline-offset-2 [&_a]:transition-opacity hover:[&_a]:opacity-75">
       {children}
     </div>
   </section>

@@ -378,15 +378,15 @@ const Auth = () => {
                             />
                             <Label htmlFor="terms" className="text-xs text-muted-foreground leading-normal font-normal cursor-pointer">
                               J'accepte les{" "}
-                              <Link to="/legal/cgu" target="_blank" rel="noopener noreferrer" className="text-primary underline font-medium hover:text-primary/80">
+                              <Link to="/legal/cgu" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2 font-medium hover:opacity-75 transition-opacity">
                                 CGU
                               </Link>
                               , la{" "}
-                              <Link to="/legal/confidentialite" target="_blank" rel="noopener noreferrer" className="text-primary underline font-medium hover:text-primary/80">
+                              <Link to="/legal/confidentialite" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2 font-medium hover:opacity-75 transition-opacity">
                                 Politique de confidentialité
                               </Link>{" "}
                               et j'ai pris connaissance des{" "}
-                              <Link to="/legal/mentions-legales" target="_blank" rel="noopener noreferrer" className="text-primary underline font-medium hover:text-primary/80">
+                              <Link to="/legal/mentions-legales" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2 font-medium hover:opacity-75 transition-opacity">
                                 Mentions légales
                               </Link>
                               .

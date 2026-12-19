@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -7,16 +7,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Shield, Lock, UserPlus, Mail } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
@@ -24,33 +14,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 
-const CLASS_OPTIONS = [
-  {
-    label: "Seconde",
-    values: Array.from({ length: 8 }, (_, i) => `Seconde ${i + 1}`),
-  },
-  {
-    label: "Première",
-    values: Array.from({ length: 6 }, (_, i) => `Première ${i + 1}`),
-  },
-  {
-    label: "Terminale",
-    values: Array.from({ length: 6 }, (_, i) => `Terminale ${i + 1}`),
-  },
-];
-
 const Auth = () => {
   useSEO({ title: "Connexion – Bureau des Lycéens", url: "/auth" });
   const [loginCredentials, setLoginCredentials] = useState({ email: "", password: "" });
-  const [signupCredentials, setSignupCredentials] = useState({ 
-    email: "", 
-    password: "", 
-    confirmPassword: "",
-    firstName: "",
-    lastName: "",
-    className: ""
-  });
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [magicEmail, setMagicEmail] = useState("");
   const [magicSent, setMagicSent] = useState(false);
   const [magicOtp, setMagicOtp] = useState("");
@@ -58,7 +24,7 @@ const Auth = () => {
   const [resendCountdown, setResendCountdown] = useState(0);
   const countdownRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
-  const { signIn, signUp, user } = useAuth();
+  const { signIn, user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -73,38 +39,6 @@ const Auth = () => {
     if (!error) {
       navigate('/profile');
     }
-  };
-
-  const handleSignup = async (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (signupCredentials.password.length < 12) {
-      toast.error("Le mot de passe doit contenir au moins 12 caractères");
-      return;
-    }
-
-    if (signupCredentials.password !== signupCredentials.confirmPassword) {
-      toast.error("Les mots de passe ne correspondent pas");
-      return;
-    }
-
-    if (!acceptedTerms) {
-      toast.error("Vous devez accepter les CGU et la Politique de confidentialité pour vous inscrire.");
-      return;
-    }
-
-    if (!signupCredentials.className) {
-      toast.error("Veuillez sélectionner votre classe.");
-      return;
-    }
-
-    await signUp(
-      signupCredentials.email,
-      signupCredentials.password,
-      signupCredentials.firstName,
-      signupCredentials.lastName,
-      signupCredentials.className
-    );
   };
 
   const startCountdown = () => {
@@ -188,7 +122,7 @@ const Auth = () => {
               <div className="max-w-3xl mx-auto text-center space-y-4">
                 <Shield className="h-20 w-20 mx-auto" />
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold">Authentification</h1>
-                <p className="text-xl">Connectez-vous ou créez un compte pour accéder à l'intranet</p>
+                <p className="text-xl">Connectez-vous pour accéder à l'intranet</p>
               </div>
             </div>
           </section>
@@ -269,134 +203,9 @@ const Auth = () => {
                           </div>
                           <h2 className="text-2xl font-bold">Inscription</h2>
                           <p className="text-sm text-muted-foreground">
-                            Créez votre compte pour accéder à l'intranet
+                            Les inscriptions sont fermées.
                           </p>
                         </div>
-
-                        <form onSubmit={handleSignup} className="space-y-4">
-                          <div className="space-y-2">
-                            <Label htmlFor="signup-firstname">Prénom</Label>
-                            <Input
-                              id="signup-firstname"
-                              required
-                              autoComplete="given-name"
-                              value={signupCredentials.firstName}
-                              onChange={(e) => setSignupCredentials({ ...signupCredentials, firstName: e.target.value })}
-                              placeholder="Votre prénom"
-                            />
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="signup-lastname">Nom de famille</Label>
-                            <Input
-                              id="signup-lastname"
-                              required
-                              autoComplete="family-name"
-                              value={signupCredentials.lastName}
-                              onChange={(e) =>
-                                setSignupCredentials({
-                                  ...signupCredentials,
-                                  // Le nom de famille est toujours affiché/saisi en majuscules
-                                  lastName: e.target.value.toUpperCase(),
-                                })
-                              }
-                              placeholder="VOTRE NOM DE FAMILLE"
-                              className="uppercase"
-                            />
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="signup-class">Classe</Label>
-                            <Select
-                              value={signupCredentials.className}
-                              onValueChange={(value) => setSignupCredentials({ ...signupCredentials, className: value })}
-                            >
-                              <SelectTrigger id="signup-class">
-                                <SelectValue placeholder="Sélectionnez votre classe" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {CLASS_OPTIONS.map((group) => (
-                                  <SelectGroup key={group.label}>
-                                    <SelectLabel>{group.label}</SelectLabel>
-                                    {group.values.map((value) => (
-                                      <SelectItem key={value} value={value}>
-                                        {value}
-                                      </SelectItem>
-                                    ))}
-                                  </SelectGroup>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="signup-email">Email</Label>
-                            <Input
-                              id="signup-email"
-                              type="email"
-                              required
-                              autoComplete="email"
-                              value={signupCredentials.email}
-                              onChange={(e) => setSignupCredentials({ ...signupCredentials, email: e.target.value })}
-                              placeholder="votre.email@exemple.fr"
-                            />
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="signup-password">Mot de passe</Label>
-                            <Input
-                              id="signup-password"
-                              type="password"
-                              required
-                              autoComplete="new-password"
-                              value={signupCredentials.password}
-                              onChange={(e) => setSignupCredentials({ ...signupCredentials, password: e.target.value })}
-                              placeholder="Choisissez un mot de passe"
-                            />
-                          </div>
-
-                          <div className="space-y-2">
-                            <Label htmlFor="signup-confirm">Confirmer le mot de passe</Label>
-                            <Input
-                              id="signup-confirm"
-                              type="password"
-                              required
-                              autoComplete="new-password"
-                              value={signupCredentials.confirmPassword}
-                              onChange={(e) => setSignupCredentials({ ...signupCredentials, confirmPassword: e.target.value })}
-                              placeholder="Confirmez votre mot de passe"
-                            />
-                          </div>
-
-                          {/* CASE À COCHER CGU / PRIVACY / MENTIONS LÉGALES */}
-                          <div className="flex items-start space-x-3 pt-2">
-                            <Checkbox
-                              id="terms"
-                              checked={acceptedTerms}
-                              onCheckedChange={(checked) => setAcceptedTerms(checked === true)}
-                              className="mt-1"
-                            />
-                            <Label htmlFor="terms" className="text-xs text-muted-foreground leading-normal font-normal cursor-pointer">
-                              J'accepte les{" "}
-                              <Link to="/legal/cgu" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2 font-medium hover:opacity-75 transition-opacity">
-                                CGU
-                              </Link>
-                              , la{" "}
-                              <Link to="/legal/confidentialite" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2 font-medium hover:opacity-75 transition-opacity">
-                                Politique de confidentialité
-                              </Link>{" "}
-                              et j'ai pris connaissance des{" "}
-                              <Link to="/legal/mentions-legales" target="_blank" rel="noopener noreferrer" className="text-primary underline decoration-dotted underline-offset-2 font-medium hover:opacity-75 transition-opacity">
-                                Mentions légales
-                              </Link>
-                              .
-                            </Label>
-                          </div>
-
-                          <Button type="submit" className="w-full" size="lg">
-                            S'inscrire
-                          </Button>
-                        </form>
                       </CardContent>
                     </Card>
                   </TabsContent>

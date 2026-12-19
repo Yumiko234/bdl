@@ -8,12 +8,16 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Sépare le vendor stable (React, Radix UI) de l'app : meilleur cache
+        // Sépare le vendor stable (React + Radix UI) de l'app : meilleur cache
         // navigateur entre déploiements, le vendor changeant rarement.
+        // Radix et React doivent rester dans le même chunk : Radix utilise
+        // React.forwardRef au chargement du module, donc un chunk séparé qui
+        // s'exécute avant celui de React casse l'app (page blanche).
         manualChunks(id) {
           if (!id.includes("node_modules")) return undefined;
-          if (id.includes("@radix-ui")) return "vendor-radix";
-          if (/[\\/]react(-dom|-router-dom)?[\\/]/.test(id)) return "vendor-react";
+          if (id.includes("@radix-ui") || /[\\/]react(-dom|-router-dom)?[\\/]/.test(id)) {
+            return "vendor-react";
+          }
           return undefined;
         },
       },

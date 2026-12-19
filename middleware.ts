@@ -8,6 +8,15 @@ const CLOSURE_TIMESTAMP_UTC = Date.parse("2026-12-31T23:01:00Z");
 export default function middleware(request: Request) {
   const url = new URL(request.url);
 
+  // Aperçu visuel : ?theme=block affiche le rendu de la page de fermeture
+  // en 200, sans bloquer la requête ni aucune autre route du site.
+  if (url.searchParams.get("theme") === "block") {
+    return new Response(CLOSURE_PAGE, {
+      status: 200,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    });
+  }
+
   // Simulation strictement locale : variable jamais définie en production,
   // et restreinte à localhost/127.0.0.1 même si elle l'était par erreur.
   const localSimulation =

@@ -676,7 +676,9 @@ const Scrutin = () => {
                                   </Badge>
                                 )}
                               </div>
-                              <p className="text-muted-foreground">{scrutin.description}</p>
+                              {!PUBLIC_VISIBILITY.scrutinSimplified && (
+                                <p className="text-muted-foreground">{scrutin.description}</p>
+                              )}
                               {!PUBLIC_VISIBILITY.scrutinSimplified && (
                                 <div className="flex flex-wrap gap-3 text-xs text-muted-foreground pt-1">
                                   {scrutin.opened_at && (

@@ -9,11 +9,17 @@ le contenu du site).
 Prod : <https://bdl-saintandre.fr> — hébergée sur Vercel, déploiement automatique
 à chaque push sur `main`.
 
+> ⚠️ **Le site a cessé ses activités.** Une page de clôture (`/cloture`) est
+> affichée à tous les utilisateurs non-administrateurs, et **une fermeture
+> définitive et irréversible est programmée pour le 1er janvier 2027 à 00h01
+> (heure de Paris)** via `middleware.ts` — voir [Fermeture du site](#fermeture-du-site).
+
 ---
 
 ## Sommaire
 
 - [Fonctionnalités](#fonctionnalités)
+- [Fermeture du site](#fermeture-du-site)
 - [Stack technique](#stack-technique)
 - [Démarrage](#démarrage)
 - [Configuration](#configuration)
@@ -36,7 +42,7 @@ Prod : <https://bdl-saintandre.fr> — hébergée sur Vercel, déploiement autom
 | Accueil | `/` | Hero, message de la présidence, dernières actualités & événements, encart Instagram, accès rapides |
 | L'Établissement | `/etablissement` | Présentation du lycée (contenu éditable depuis l'admin) |
 | Le BDL | `/bdl` | Mission, responsabilités, trombinoscope de l'équipe en cours |
-| Historique | `/bdl/historique`, `/bdl/historique/:année` | Bureaux des années précédentes avec fil d'Ariane |
+| Historique | `/bdl/historique`, `/bdl/historique/:year` | Bureaux des années précédentes avec fil d'Ariane |
 | Fiche membre | `/bdl/:slug` | Profil détaillé d'un membre (bio, parcours, anecdote…) avec fil d'Ariane |
 | Clubs | `/clubs` | Section clubs (en attente de validation) |
 | Actualités | `/actualites` | Articles publiés, filtrables par catégorie, avec temps de lecture estimé |
@@ -44,37 +50,81 @@ Prod : <https://bdl-saintandre.fr> — hébergée sur Vercel, déploiement autom
 | Calendrier | `/calendrier` | Vue mensuelle ou liste, export iCal et Google Agenda |
 | Documents | `/documents` | Règlements, comptes-rendus, formulaires, JO — recherche + aperçu PDF (Google Docs viewer) |
 | Journal Officiel | `/jo`, `/jo/:nor` | Décrets et communications officielles — QR code par document, historique des modifications accordion |
+| Idées | `/idees` | Boîte à idées ouverte aux élèves |
 | Contact | `/contact` | Formulaire de contact + demande d'audience (banner support pour les connectés) |
+| Support | `/support` | Tickets d'assistance |
+| FAQ | `/faq` | Questions fréquentes |
 | Vérification de certificat | `/certificat-verif` | Contrôle de l'authenticité d'un certificat émis par le Bureau |
-| Mentions légales / CGU / Confidentialité | `/legal/*` | Documents juridiques (RGPD) |
+| Équipe technique | `/developers`, `/developers/:slug` | Développeurs du site, avec parcours et statut (actif / a quitté l'aventure) |
+| Mentions légales / CGU / Confidentialité | `/legal`, `/legal/cgu`, `/legal/mentions-legales`, `/legal/confidentialite` | Documents juridiques (RGPD) — restent accessibles même pendant la clôture |
+| Clôture | `/cloture` | Page affichée à tout utilisateur non-administrateur depuis la fermeture des activités |
 
-### Espace connecté (`/intranet`)
+### Espace connecté
 
 - **Authentification** e-mail / mot de passe (`/auth`), confirmation d'e-mail
   (`/confirm`), réinitialisation de mot de passe (`/reset-password`).
-- **Tableau de bord** (`/intranet`) : accès rapides, banner d'onboarding si pas de photo de profil.
-- **Profil** (`/profile`) : informations personnelles, photo.
+- **Profil** (`/profile`) : informations personnelles, photo, export des données personnelles.
 - **Scrutins** (`/scrutin`) : vote des membres habilités, résultats officiels.
 - **Sondages** (`/sondage`) : formulaires ouverts aux élèves.
-- **Conférence** (`/conference`) : salle de visioconférence WebRTC du Bureau.
-- **Support** (`/support`) : tickets d'assistance avec badge de messages non lus,
-  marqage automatique comme lu à l'ouverture.
+- **Conférence** (`/conference`) : salle de visioconférence WebRTC du Bureau (LiveKit).
 - **Suivi de mes actions** (`/bdl-profile`) : pour les membres de l'Exécutif,
   points, actions assignées et notes.
 
-### Console d'administration (`/admin`)
+### Console d'administration (`/admin/:section`)
 
-Interface complète réservée au staff, organisée en groupes :
+Interface complète réservée au staff, organisée en sections (`/admin/dashboard`,
+`/admin/actions/:slug`…) :
 
 - **Contenu** — Actualités, Événements, Calendrier, Documents, Journal Officiel
 - **BDL** — Membres, Profils détaillés, Historique, Notes internes
 - **Participation** — Scrutins, Sondages, Suivi des actions, Certificats
 - **Assistance** — Support & Audiences, Conférence
-- **Site** — Message de la présidence, page Établissement, page Contact
+- **Site** — Message de la présidence, page Établissement, page Contact, thèmes saisonniers
 - **Gestion** — Bandeau global, Mode maintenance, gestion des comptes
 - **Administration** — Utilisateurs & rôles
 
-L'éditeur de contenu riche est basé sur `react-quill`.
+L'éditeur de contenu riche est basé sur `react-quill` (+ `quill-table-better`).
+
+> Seul le rôle `administrator` continue d'accéder au site complet après la
+> fermeture des activités (voir [Rôles et permissions](#rôles-et-permissions)) —
+> **cette exception disparaît avec la fermeture définitive du 1er janvier 2027**,
+> qui s'applique sans exception à tout le monde, y compris aux administrateurs
+> (voir ci-dessous).
+
+---
+
+## Fermeture du site
+
+Le site traverse (ou traversera) trois états successifs :
+
+1. **Normal** — jusqu'à la clôture des activités : toutes les routes ci-dessus
+   sont accessibles à tous.
+2. **Clôturé** — depuis la fermeture des activités du Bureau : tout utilisateur
+   qui n'a pas le rôle `administrator` est redirigé vers `/cloture`. Seules les
+   pages légales (`/legal/*`), `/auth` et `/profile` restent accessibles en plus
+   de `/cloture`. Logique portée par `src/App.tsx` (vérification `hasRole("administrator")`
+   au niveau du routeur React).
+3. **Fermeture définitive** — à partir du **1er janvier 2027, 00h01 (Europe/Paris)** :
+   `middleware.ts`, à la racine du projet, intercepte **absolument toutes** les
+   requêtes Vercel (Routing Middleware), avant même que l'application React ne
+   s'exécute, et renvoie un vrai statut **HTTP 404** avec une page minimale,
+   sans aucune ressource externe (pas de favicon, pas de logo, pas de police
+   distante). **Aucun rôle ne peut contourner cette étape** : le contrôle a lieu
+   au niveau de la requête HTTP, avant toute authentification.
+
+Le seuil est un timestamp UTC absolu (`2026-12-31T23:01:00Z`, soit 00h01 heure
+de Paris le 1er janvier 2027 — la France étant en heure d'hiver UTC+1 en
+janvier), comparé à `Date.now()` à chaque requête : pas de dépendance à une
+tâche cron, donc pas de risque de fermeture manquée si le serveur redémarre ou
+si l'app est redéployée entre-temps.
+
+**Simuler la fermeture définitive en local**, sans attendre la date, ni
+affecter la production (la variable n'existe nulle part en production et est
+en plus restreinte à `localhost`) :
+
+```bash
+SIMULATE_CLOSURE_LOCAL=1 npx vercel dev
+```
 
 ---
 
@@ -85,15 +135,20 @@ L'éditeur de contenu riche est basé sur `react-quill`.
 | Framework | **React 18** + **TypeScript**, bundler **Vite 7** |
 | Routage | `react-router-dom` v7 (`BrowserRouter`) |
 | UI | **Tailwind CSS 3** + **shadcn/ui** (primitives **Radix UI**), icônes `lucide-react` |
-| État serveur | `@tanstack/react-query` |
+| État serveur | `@tanstack/react-query` (installé, migration des listes admin en cours) |
 | Graphiques | `recharts` |
 | Backend | **Supabase** — PostgreSQL, Auth, Row Level Security, Realtime, Storage, Edge Functions (Deno) |
 | Notifications | `sonner` (toasts) |
 | QR codes | `qr-code-styling` — QR codes stylisés avec logo BDL circulaire |
 | PDF | `jspdf` (certificats), Google Docs viewer (aperçu documents) |
+| Visioconférence | `livekit-client` / `@livekit/components-react` |
 | Sécurité | `dompurify` pour tout HTML injecté (`src/lib/sanitize.ts`) |
 | Analytics | `@vercel/analytics` |
-| Hébergement | **Vercel** |
+| Hébergement | **Vercel** — fermeture définitive gérée via `middleware.ts` (Routing Middleware) |
+
+Le build Vite sépare React et Radix UI dans des chunks `vendor-*` dédiés
+(`vite.config.ts`, `build.rollupOptions.output.manualChunks`) pour un meilleur
+cache navigateur entre deux déploiements.
 
 ---
 
@@ -128,6 +183,13 @@ VITE_SUPABASE_PROJECT_ID="<ref projet>"
 > ⚠️ `src/integrations/supabase/client.ts` contient actuellement l'URL et la clé
 > `anon` en dur (clé publique, non sensible). À terme, faire lire les `VITE_*`.
 
+Variable supplémentaire, **locale uniquement**, pour prévisualiser la fermeture
+définitive sans attendre 2027 (voir [Fermeture du site](#fermeture-du-site)) :
+
+```
+SIMULATE_CLOSURE_LOCAL=1
+```
+
 ### Configuration Supabase — Authentification
 
 Pour que la réinitialisation de mot de passe fonctionne sur **tous** les
@@ -144,31 +206,36 @@ environnements, dans *Authentication → URL Configuration* :
 ## Structure du projet
 
 ```
+middleware.ts                  Fermeture définitive (Routing Middleware Vercel) — voir plus haut
 src/
 ├── pages/                     Pages (une par route)
+│   ├── developers/             Équipe technique (hub + profil)
 │   ├── jobdl/                  Journal Officiel (liste + article :nor)
 │   ├── legals/                 Mentions légales, CGU, confidentialité
-│   └── profile/               Profil utilisateur + suivi des actions
+│   ├── profile/                Profil utilisateur + suivi des actions
+│   └── Cloture.tsx             Page affichée pendant la clôture des activités
 ├── components/
 │   ├── admin/                 35+ composants de la console d'administration
 │   ├── ui/                    Composants shadcn/ui
 │   ├── legal/                 Layout des pages légales
+│   ├── conference/             Visioconférence LiveKit
 │   ├── BdlQRCode.tsx              QR code stylisé avec logo BDL (utilisé JO + certificats)
 │   ├── Navigation.tsx  Footer.tsx  GlobalBanner.tsx
 │   ├── MaintenanceOverlay.tsx  RichTextEditor.tsx  ErrorBoundary.tsx
 │   └── ScrollToTop.tsx  ProfilePhotoUpload.tsx
 ├── hooks/
-│   ├── useAuth.ts             Authentification Supabase
-│   ├── useDarkMode.ts         Dark mode avec persistance localStorage
+│   ├── useAuth.tsx             Authentification Supabase
+│   ├── useBdlLogo.ts           Logo BDL (variantes saisonnières)
 │   ├── useSEO.ts              Meta tags dynamiques (title, og:*, twitter:*, canonical)
-│   ├── use-mobile.ts
+│   ├── use-mobile.tsx
 │   └── use-toast.ts
-├── themes/                    Thèmes saisonniers (EventThemeOverlay, catalogue, effets)
+├── themes/                    Thèmes saisonniers (EventThemeProvider, catalogue, effets)
+├── data/                      developers.ts (équipe technique, parcours, statut)
 ├── lib/                       utils.ts (cn), sanitize.ts (DOMPurify), roles.ts
 ├── integrations/supabase/     client.ts + types générés
 └── App.tsx                    Déclaration des routes
 public/
-├── robots.txt                 Indexation : exclut /admin, /intranet, /support…
+├── robots.txt                 Indexation : exclut /admin, /profile, /support…
 └── sitemap.xml                Sitemap statique pour Google
 supabase/
 ├── migrations/                Migrations SQL
@@ -186,10 +253,11 @@ Supabase**. Les contrôles côté React (`src/pages/Admin.tsx`, `useAuth`) ne fo
 que masquer l'interface — ils ne protègent pas les données.
 
 Les rôles sont stockés dans la table `user_roles` (séparée de `profiles`), et
-comparés via les fonctions SQL `has_role()` / `is_bdl_staff()`. Hiérarchie
-approximative : `student` < `bdl_member` < postes exécutifs
-(`communication_manager`, `secretary_general`, `vice_president`) < `president` <
-`administrator`.
+comparés via `src/lib/roles.ts` (`ROLE_KEYS`, `rolePrecedence`, `getPrimaryRole`).
+`administrator` est le rôle de plus haute précédence — c'est le seul à
+continuer d'accéder au site complet pendant la phase de clôture des activités
+(voir [Fermeture du site](#fermeture-du-site)) ; aucun rôle n'y échappe après
+la fermeture définitive du 1er janvier 2027.
 
 ---
 
@@ -222,7 +290,7 @@ Principales tables : `profiles`, `user_roles`, `bdl_members`,
 Le SEO est géré à trois niveaux :
 
 1. **`public/robots.txt`** — autorise l'indexation des pages publiques et bloque
-   `/admin`, `/intranet`, `/profile`, `/support`, `/scrutin`, `/sondage`,
+   `/admin`, `/profile`, `/support`, `/scrutin`, `/sondage`,
    `/conference`, `/confirm`, `/reset-password`.
 
 2. **`public/sitemap.xml`** — sitemap statique listé dans `robots.txt`, contenant
@@ -271,7 +339,9 @@ Vercel est connecté au dépôt GitHub :
 - push sur toute autre branche ou Pull Request → **déploiement Preview** avec URL
   dédiée
 
-`vercel.json` réécrit toutes les routes vers l'app (SPA).
+`vercel.json` réécrit toutes les routes vers l'app (SPA) et pose les en-têtes
+de sécurité (CSP, X-Frame-Options…). `middleware.ts`, lui, s'exécute **avant**
+ces règles — voir [Fermeture du site](#fermeture-du-site).
 
 ---
 

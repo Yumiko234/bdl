@@ -13,8 +13,9 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
-import { safeHtml } from "@/lib/sanitize";
+import { ExpandableHtml } from "@/components/ExpandableHtml";
 import { roleLabel } from "@/lib/roles";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 const CATEGORY_LABELS: Record<string, string> = {
   actualites: "Actualités",
@@ -337,7 +338,7 @@ const Actualites = () => {
               <h2 className="text-3xl font-bold">Dernières Actualités</h2>
 
               {/* Filtres catégories */}
-              {!loading && categories.length > 1 && (
+              {!PUBLIC_VISIBILITY.actualitesSimplified && !loading && categories.length > 1 && (
                 <div className="flex flex-wrap gap-2">
                   {categories.map((cat) => (
                     <button
@@ -386,79 +387,87 @@ const Actualites = () => {
                     >
                       <CardContent className="p-6 space-y-4">
                         <div className="flex flex-wrap items-center gap-3">
-                          <Badge variant="secondary">{catLabel(item.category)}</Badge>
+                          {!PUBLIC_VISIBILITY.actualitesSimplified && (
+                            <Badge variant="secondary">{catLabel(item.category)}</Badge>
+                          )}
                           <div className="flex items-center gap-2 text-sm text-muted-foreground">
                             <Calendar className="h-4 w-4" />
                             {new Date(item.published_at).toLocaleDateString("fr-FR")}
                           </div>
-                          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                            <Clock className="h-3 w-3" />
-                            {readingTime(item.content)} min de lecture
-                          </div>
-                          {item.is_pinned && (
+                          {!PUBLIC_VISIBILITY.actualitesSimplified && (
+                            <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                              <Clock className="h-3 w-3" />
+                              {readingTime(item.content)} min de lecture
+                            </div>
+                          )}
+                          {!PUBLIC_VISIBILITY.actualitesSimplified && item.is_pinned && (
                             <Badge className="bg-primary text-primary-foreground flex items-center gap-1">
                               <Pin className="h-3 w-3" />
                               Épinglé
                             </Badge>
                           )}
-                          {item.is_important && (
+                          {!PUBLIC_VISIBILITY.actualitesSimplified && item.is_important && (
                             <Badge className="bg-accent text-secondary">Important</Badge>
                           )}
-                          {(Date.now() - new Date(item.published_at).getTime()) < 7 * 24 * 60 * 60 * 1000 && (
+                          {!PUBLIC_VISIBILITY.actualitesSimplified && (Date.now() - new Date(item.published_at).getTime()) < 7 * 24 * 60 * 60 * 1000 && (
                             <Badge className="bg-green-600 text-white">Nouveau</Badge>
                           )}
                         </div>
 
                         <h3 className="text-2xl font-bold">{item.title}</h3>
-                        <div
+                        <ExpandableHtml
+                          html={item.content}
                           className="prose prose-sm max-w-none dark:prose-invert break-words"
-                          dangerouslySetInnerHTML={safeHtml(item.content)}
                         />
 
-                        {/* Réactions */}
-                        <ReactionBar
-                          newsId={item.id}
-                          reactions={reactions}
-                          myReactions={myReactions}
-                          onToggle={handleToggleReaction}
-                          connected={!!user}
-                        />
+                        {!PUBLIC_VISIBILITY.actualitesSimplified && (
+                          <>
+                            {/* Réactions */}
+                            <ReactionBar
+                              newsId={item.id}
+                              reactions={reactions}
+                              myReactions={myReactions}
+                              onToggle={handleToggleReaction}
+                              connected={!!user}
+                            />
 
-                        <div className="pt-4 border-t flex items-center justify-between gap-3">
-                          {item.author_name ? (
-                            <div className="flex items-center gap-3">
-                              <Avatar className="h-10 w-10">
-                                <AvatarImage src={item.author_avatar || undefined} />
-                                <AvatarFallback className="bg-primary text-primary-foreground font-semibold">
-                                  {item.author_name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
-                                </AvatarFallback>
-                              </Avatar>
-                              <div>
-                                <div className="font-medium">{item.author_name}</div>
-                                {item.author_role && (
-                                  <div className="text-sm text-muted-foreground">
-                                    {getRoleLabel(item.author_role)}
+                            <div className="pt-4 border-t flex items-center justify-between gap-3">
+                              {item.author_name ? (
+                                <div className="flex items-center gap-3">
+                                  <Avatar className="h-10 w-10">
+                                    <AvatarImage src={item.author_avatar || undefined} />
+                                    <AvatarFallback className="bg-primary text-primary-foreground font-semibold">
+                                      {item.author_name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)}
+                                    </AvatarFallback>
+                                  </Avatar>
+                                  <div>
+                                    <div className="font-medium">{item.author_name}</div>
+                                    {item.author_role && (
+                                      <div className="text-sm text-muted-foreground">
+                                        {getRoleLabel(item.author_role)}
+                                      </div>
+                                    )}
                                   </div>
-                                )}
-                              </div>
+                                </div>
+                              ) : <span />}
+                              <button
+                                onClick={async () => {
+                                  const url = `${window.location.origin}/actualites#article-${item.id}`;
+                                  if (navigator.share) {
+                                    try { await navigator.share({ title: item.title, url }); } catch {}
+                                  } else {
+                                    await navigator.clipboard.writeText(url);
+                                    toast.success("Lien copié !");
+                                  }
+                                }}
+                                className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
+                              >
+                                <Share2 className="h-3.5 w-3.5" />
+                                Partager
+                              </button>
                             </div>
-                          ) : <span />}
-                          <button
-                            onClick={async () => {
-                              const url = `${window.location.origin}/actualites#article-${item.id}`;
-                              if (navigator.share) {
-                                try { await navigator.share({ title: item.title, url }); } catch {}
-                              } else {
-                                await navigator.clipboard.writeText(url);
-                                toast.success("Lien copié !");
-                              }
-                            }}
-                            className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors shrink-0"
-                          >
-                            <Share2 className="h-3.5 w-3.5" />
-                            Partager
-                          </button>
-                        </div>
+                          </>
+                        )}
 
                       </CardContent>
                     </Card>

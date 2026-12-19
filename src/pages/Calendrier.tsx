@@ -23,6 +23,7 @@ import {
   differenceInDays,
 } from "date-fns";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 // Types
 interface CalendarEvent {
@@ -159,7 +160,9 @@ export default function Calendrier() {
   const [loading, setLoading] = useState(true);
 
   // ---- view toggle ----
-  const [view, setView] = useState<"calendar" | "list">("calendar");
+  const [view, setView] = useState<"calendar" | "list">(
+    PUBLIC_VISIBILITY.calendrierSimplified ? "list" : "calendar"
+  );
 
   // ---- calendar state ----
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -321,48 +324,50 @@ export default function Calendrier() {
         </section>
 
         {/* ---- Export bar + view toggle ---- */}
-        <div className="border-b border-border bg-muted/40">
-          <div className="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              {/* Toggle vue */}
-              <div className="flex rounded-md overflow-hidden border border-border">
-                <button
-                  onClick={() => setView("calendar")}
-                  className={`px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 transition-colors ${view === "calendar" ? "bg-primary text-primary-foreground" : "bg-background text-muted-foreground hover:text-foreground"}`}
-                >
-                  <CalendarDays className="h-3.5 w-3.5" /> Calendrier
-                </button>
-                <button
-                  onClick={() => setView("list")}
-                  className={`px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 border-l border-border transition-colors ${view === "list" ? "bg-primary text-primary-foreground" : "bg-background text-muted-foreground hover:text-foreground"}`}
-                >
-                  <List className="h-3.5 w-3.5" /> Liste
-                </button>
+        {!PUBLIC_VISIBILITY.calendrierSimplified && (
+          <div className="border-b border-border bg-muted/40">
+            <div className="container mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                {/* Toggle vue */}
+                <div className="flex rounded-md overflow-hidden border border-border">
+                  <button
+                    onClick={() => setView("calendar")}
+                    className={`px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 transition-colors ${view === "calendar" ? "bg-primary text-primary-foreground" : "bg-background text-muted-foreground hover:text-foreground"}`}
+                  >
+                    <CalendarDays className="h-3.5 w-3.5" /> Calendrier
+                  </button>
+                  <button
+                    onClick={() => setView("list")}
+                    className={`px-3 py-1.5 text-xs font-medium flex items-center gap-1.5 border-l border-border transition-colors ${view === "list" ? "bg-primary text-primary-foreground" : "bg-background text-muted-foreground hover:text-foreground"}`}
+                  >
+                    <List className="h-3.5 w-3.5" /> Liste
+                  </button>
+                </div>
+                <span className="text-xs text-muted-foreground">{events.length} événement{events.length !== 1 ? "s" : ""}</span>
               </div>
-              <span className="text-xs text-muted-foreground">{events.length} événement{events.length !== 1 ? "s" : ""}</span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                className="gap-1.5"
-                onClick={() => downloadIcs(events)}
-                disabled={events.length === 0}
-              >
-                <Download className="h-4 w-4" /> Exporter iCal (.ics)
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                className="gap-1.5"
-                onClick={openGoogleCalendar}
-                disabled={events.length === 0}
-              >
-                <ExternalLink className="h-4 w-4" /> Google Calendar
-              </Button>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-1.5"
+                  onClick={() => downloadIcs(events)}
+                  disabled={events.length === 0}
+                >
+                  <Download className="h-4 w-4" /> Exporter iCal (.ics)
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-1.5"
+                  onClick={openGoogleCalendar}
+                  disabled={events.length === 0}
+                >
+                  <ExternalLink className="h-4 w-4" /> Google Calendar
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* ---- Calendar ---- */}
         {view === "list" && (
@@ -392,9 +397,11 @@ export default function Calendrier() {
                                     {evt.start_time && ` · ${evt.start_time}`}{evt.end_time && ` – ${evt.end_time}`}
                                   </p>
                                 </div>
-                                <Button size="sm" variant="outline" className="gap-1" onClick={() => downloadIcs([evt])}>
-                                  <Download className="h-3.5 w-3.5" /> .ics
-                                </Button>
+                                {!PUBLIC_VISIBILITY.calendrierSimplified && (
+                                  <Button size="sm" variant="outline" className="gap-1" onClick={() => downloadIcs([evt])}>
+                                    <Download className="h-3.5 w-3.5" /> .ics
+                                  </Button>
+                                )}
                               </CardContent>
                             </Card>
                           ))}

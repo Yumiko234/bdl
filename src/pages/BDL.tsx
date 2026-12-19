@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 import { safeHtml } from "@/lib/sanitize";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 interface Member {
   id: string;
@@ -235,7 +236,7 @@ const BDL = () => {
                   </div>
                 </div>
 
-                {regularMembers.length > 0 && (
+                {PUBLIC_VISIBILITY.bdlShowRegularMembers && regularMembers.length > 0 && (
                   <div>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-8">Membres</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">

@@ -12,6 +12,7 @@ import { FileText, Download, Search, Eye, X, Loader2, RotateCcw } from "lucide-r
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 interface Document {
   id: string;
@@ -90,6 +91,7 @@ const Documents = () => {
   };
 
   const filteredDocuments = documents.filter((doc) => {
+    if (!PUBLIC_VISIBILITY.documentsVisibleIds.includes(doc.id)) return false;
     const matchesCat = selectedCategories.includes(doc.category);
     const q = search.trim().toLowerCase();
     const matchesSearch = !q || doc.title.toLowerCase().includes(q) || (doc.description || "").toLowerCase().includes(q);

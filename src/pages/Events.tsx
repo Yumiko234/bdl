@@ -13,8 +13,9 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { toast } from "sonner";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
-import { safeHtml } from "@/lib/sanitize";
+import { ExpandableHtml } from "@/components/ExpandableHtml";
 import { roleLabel } from "@/lib/roles";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 interface Event {
   _key: string;
@@ -78,20 +79,22 @@ function EventCard({ event, getRoleLabel, past = false }: { event: Event; getRol
       <CardHeader>
         <div className="flex items-start justify-between gap-4">
           <div className="flex-1">
-            <div className="flex items-center gap-2 mb-2">
-              {event.is_pinned && !past && (
-                <Badge variant="default" className="gap-1">
-                  <Pin className="h-3 w-3" />
-                  Épinglé
-                </Badge>
-              )}
-              {event._source === "calendar" && (
-                <Badge variant="outline" className="gap-1 text-xs">
-                  <CalendarDays className="h-3 w-3" />
-                  Calendrier
-                </Badge>
-              )}
-            </div>
+            {!PUBLIC_VISIBILITY.eventsSimplified && (
+              <div className="flex items-center gap-2 mb-2">
+                {event.is_pinned && !past && (
+                  <Badge variant="default" className="gap-1">
+                    <Pin className="h-3 w-3" />
+                    Épinglé
+                  </Badge>
+                )}
+                {event._source === "calendar" && (
+                  <Badge variant="outline" className="gap-1 text-xs">
+                    <CalendarDays className="h-3 w-3" />
+                    Calendrier
+                  </Badge>
+                )}
+              </div>
+            )}
             <CardTitle className="text-2xl">{event.title}</CardTitle>
             <CardDescription className="mt-2 flex flex-wrap gap-4">
               <span className="flex items-center gap-1">
@@ -113,33 +116,35 @@ function EventCard({ event, getRoleLabel, past = false }: { event: Event; getRol
         </div>
       </CardHeader>
       <CardContent>
-        <div
+        <ExpandableHtml
+          html={event.description}
           className="prose prose-sm max-w-none dark:prose-invert mb-4 break-words"
-          dangerouslySetInnerHTML={safeHtml(event.description)}
         />
-        <div className="flex items-center justify-between mt-4 pt-4 border-t flex-wrap gap-2">
-          {event.author_name ? (
-            <span className="text-sm text-muted-foreground">
-              Par {event.author_name}
-              {event.author_role && ` - ${getRoleLabel(event.author_role)}`}
-            </span>
-          ) : <span />}
-          <div className="flex items-center gap-2">
-            {!past && (
-              <Button variant="outline" size="sm" className="gap-1.5 text-xs" onClick={() => downloadICS(event)}>
-                <CalendarPlus className="h-3.5 w-3.5" />
-                Ajouter au calendrier
-              </Button>
-            )}
-            <button
-              onClick={handleShare}
-              className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-              Partager
-            </button>
+        {!PUBLIC_VISIBILITY.eventsSimplified && (
+          <div className="flex items-center justify-between mt-4 pt-4 border-t flex-wrap gap-2">
+            {event.author_name ? (
+              <span className="text-sm text-muted-foreground">
+                Par {event.author_name}
+                {event.author_role && ` - ${getRoleLabel(event.author_role)}`}
+              </span>
+            ) : <span />}
+            <div className="flex items-center gap-2">
+              {!past && (
+                <Button variant="outline" size="sm" className="gap-1.5 text-xs" onClick={() => downloadICS(event)}>
+                  <CalendarPlus className="h-3.5 w-3.5" />
+                  Ajouter au calendrier
+                </Button>
+              )}
+              <button
+                onClick={handleShare}
+                className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                Partager
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </CardContent>
     </Card>
   );

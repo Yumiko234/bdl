@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { Lightbulb, Send, Clock, CheckCircle2, Archive, ChevronRight } from "lucide-react";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 const RATE_LIMIT_MS = 10 * 60 * 1000;
 const RATE_KEY = "bdl-idees-last-submit";
@@ -78,6 +79,10 @@ const Idees = () => {
   useEffect(() => { loadMyIdeas(); }, [user]);
 
   const handleSubmit = async () => {
+    if (!PUBLIC_VISIBILITY.ideasSubmissionEnabled) {
+      toast.error("La soumission d'idées est actuellement fermée.");
+      return;
+    }
     if (!content.trim()) { toast.error("L'idée est obligatoire."); return; }
     if (classeRequired && !classe.trim()) { toast.error("La classe est obligatoire si tu renseignes ton nom."); return; }
 
@@ -160,8 +165,16 @@ const Idees = () => {
               <p className="text-xs text-muted-foreground"><span className="text-destructive">*</span> champ obligatoire</p>
             </div>
 
+            {!PUBLIC_VISIBILITY.ideasSubmissionEnabled && (
+              <Card className="border-dashed">
+                <CardContent className="pt-5 text-sm text-muted-foreground">
+                  La soumission de nouvelles idées est actuellement fermée.
+                </CardContent>
+              </Card>
+            )}
+
             {/* Toggle anonyme — si connecté */}
-            {user && (
+            {PUBLIC_VISIBILITY.ideasSubmissionEnabled && user && (
               <div className="flex items-center gap-3 p-3 rounded-lg border bg-muted/40">
                 <Switch id="anon-toggle" checked={isAnonymous} onCheckedChange={setIsAnonymous} />
                 <div>
@@ -172,7 +185,7 @@ const Idees = () => {
             )}
 
             {/* Identité */}
-            {showNameFields && (
+            {PUBLIC_VISIBILITY.ideasSubmissionEnabled && showNameFields && (
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
@@ -203,35 +216,39 @@ const Idees = () => {
             )}
 
             {/* Idée */}
-            <div className="space-y-1.5">
-              <Label htmlFor="idea" className="text-sm">Ton idée <Req /></Label>
-              <Textarea
-                id="idea"
-                placeholder="Décris ton idée en détail…"
-                value={content}
-                onChange={e => setContent(e.target.value)}
-                rows={6}
-                maxLength={2000}
-                className="resize-none"
-              />
-              <p className="text-xs text-muted-foreground text-right">{content.length} / 2000</p>
-            </div>
+            {PUBLIC_VISIBILITY.ideasSubmissionEnabled && (
+              <>
+                <div className="space-y-1.5">
+                  <Label htmlFor="idea" className="text-sm">Ton idée <Req /></Label>
+                  <Textarea
+                    id="idea"
+                    placeholder="Décris ton idée en détail…"
+                    value={content}
+                    onChange={e => setContent(e.target.value)}
+                    rows={6}
+                    maxLength={2000}
+                    className="resize-none"
+                  />
+                  <p className="text-xs text-muted-foreground text-right">{content.length} / 2000</p>
+                </div>
 
-            <div className="flex items-center justify-between">
-              {!user && (
-                <p className="text-xs text-muted-foreground">
-                  <Link to="/auth" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">Connecte-toi</Link> pour suivre tes idées.
-                </p>
-              )}
-              <Button
-                className="ml-auto gap-2"
-                onClick={handleSubmit}
-                disabled={submitting || !content.trim()}
-              >
-                <Send className="h-4 w-4" />
-                {submitting ? "Envoi…" : "Envoyer"}
-              </Button>
-            </div>
+                <div className="flex items-center justify-between">
+                  {!user && (
+                    <p className="text-xs text-muted-foreground">
+                      <Link to="/auth" className="text-primary underline decoration-dotted underline-offset-2 hover:opacity-75 transition-opacity">Connecte-toi</Link> pour suivre tes idées.
+                    </p>
+                  )}
+                  <Button
+                    className="ml-auto gap-2"
+                    onClick={handleSubmit}
+                    disabled={submitting || !content.trim()}
+                  >
+                    <Send className="h-4 w-4" />
+                    {submitting ? "Envoi…" : "Envoyer"}
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
 
           {/* Colonne info */}

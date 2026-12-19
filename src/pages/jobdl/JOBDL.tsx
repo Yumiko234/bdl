@@ -8,6 +8,10 @@ import { toast } from "sonner";
 import { AlertCircle } from "lucide-react";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 import { useSEO } from "@/hooks/useSEO";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
+
+const isPubliclyVisible = (nor: string) =>
+  !PUBLIC_VISIBILITY.jobdlOnlyReglementInterieur || nor === "RI";
 
 interface JournalEntry {
   id: string;
@@ -38,8 +42,9 @@ const JOBDL = () => {
       if (error) {
         toast.error("Erreur lors du chargement du journal");
       } else if (data) {
-        setEntries(data as unknown as JournalEntry[]);
-        setFilteredEntries(data as unknown as JournalEntry[]);
+        const visible = (data as unknown as JournalEntry[]).filter((e) => isPubliclyVisible(e.nor_number));
+        setEntries(visible);
+        setFilteredEntries(visible);
       }
     };
 

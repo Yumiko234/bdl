@@ -13,7 +13,8 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
-import { AlertCircle, Lightbulb } from "lucide-react";
+import { AlertCircle, Lightbulb, Mail } from "lucide-react";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 interface ContactInfo {
   section_key: string;
@@ -62,6 +63,11 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!PUBLIC_VISIBILITY.contactFormEnabled) {
+      toast.error("Le formulaire de contact est actuellement fermé.");
+      return;
+    }
 
     if (!formData.name || !formData.email || !formData.subject || !formData.type || !formData.message) {
       toast.error("Veuillez remplir tous les champs");
@@ -152,13 +158,21 @@ const Contact = () => {
                 <Card className="shadow-card">
                   <CardContent className="p-8 space-y-6">
                     <div>
-                      <h2 className="text-2xl font-bold mb-4">Formulaire de Contact</h2>
+                      <h2 className="text-2xl font-bold mb-4">Nous contacter</h2>
                       <p className="text-muted-foreground">
-                        Utilisez ce formulaire pour toute question, suggestion ou demande concernant 
-                        le Bureau des Lycéens.
+                        Le formulaire de contact est fermé. Pour toute question, écrivez-nous à :
                       </p>
                     </div>
 
+                    {!PUBLIC_VISIBILITY.contactFormEnabled ? (
+                      <a
+                        href={`mailto:${PUBLIC_VISIBILITY.contactFallbackEmail}`}
+                        className="flex items-center gap-3 p-4 rounded-lg border bg-muted/30 text-lg font-semibold text-primary hover:opacity-75 transition-opacity"
+                      >
+                        <Mail className="h-5 w-5" />
+                        {PUBLIC_VISIBILITY.contactFallbackEmail}
+                      </a>
+                    ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="space-y-2">
                         <Label htmlFor="name">Nom et Prénom *</Label>
@@ -227,6 +241,7 @@ const Contact = () => {
                         {loading ? "Envoi en cours..." : "Envoyer le message"}
                       </Button>
                     </form>
+                    )}
                   </CardContent>
                 </Card>
               </div>

@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/dialog";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 import { roleLabel, rolePrecedence, type RoleKey } from "@/lib/roles";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 interface Scrutin {
   id: string;
@@ -610,19 +611,21 @@ const Scrutin = () => {
               )}
 
               {/* Barre de recherche — déclenchée par Entrée */}
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  type="text"
-                  placeholder="Rechercher un scrutin… (appuyez sur Entrée)"
-                  value={inputValue}
-                  onChange={(e) => handleInputChange(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  className="pl-10 h-12"
-                />
-              </div>
+              {!PUBLIC_VISIBILITY.scrutinSimplified && (
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    type="text"
+                    placeholder="Rechercher un scrutin… (appuyez sur Entrée)"
+                    value={inputValue}
+                    onChange={(e) => handleInputChange(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    className="pl-10 h-12"
+                  />
+                </div>
+              )}
 
-              {totalCount > 0 && (
+              {!PUBLIC_VISIBILITY.scrutinSimplified && totalCount > 0 && (
                 <p className="text-sm text-muted-foreground">
                   {totalCount} scrutin{totalCount > 1 ? "s" : ""} au total —
                   page {currentPage} sur {totalPages}
@@ -641,13 +644,15 @@ const Scrutin = () => {
               ) : (
                 periods.map((period) => (
                   <div key={period} className="space-y-4">
-                    <div className="flex items-center gap-3">
-                      <div className="h-px bg-border flex-1" />
-                      <h2 className="text-lg font-semibold text-muted-foreground uppercase tracking-wide">
-                        {period}
-                      </h2>
-                      <div className="h-px bg-border flex-1" />
-                    </div>
+                    {!PUBLIC_VISIBILITY.scrutinSimplified && (
+                      <div className="flex items-center gap-3">
+                        <div className="h-px bg-border flex-1" />
+                        <h2 className="text-lg font-semibold text-muted-foreground uppercase tracking-wide">
+                          {period}
+                        </h2>
+                        <div className="h-px bg-border flex-1" />
+                      </div>
+                    )}
 
                     {groupedScrutins[period].map((scrutin) => (
                       <Card
@@ -664,7 +669,7 @@ const Scrutin = () => {
                                 <Badge variant={scrutin.status === "open" ? "default" : "secondary"}>
                                   {scrutin.status === "open" ? "En cours" : "Terminé"}
                                 </Badge>
-                                {scrutin.is_secret && (
+                                {!PUBLIC_VISIBILITY.scrutinSimplified && scrutin.is_secret && (
                                   <Badge variant="outline" className="gap-1">
                                     <EyeOff className="h-3 w-3" />
                                     Secret
@@ -672,20 +677,22 @@ const Scrutin = () => {
                                 )}
                               </div>
                               <p className="text-muted-foreground">{scrutin.description}</p>
-                              <div className="flex flex-wrap gap-3 text-xs text-muted-foreground pt-1">
-                                {scrutin.opened_at && (
-                                  <span className="flex items-center gap-1">
-                                    <Calendar className="h-3 w-3" />
-                                    Ouvert le {new Date(scrutin.opened_at).toLocaleDateString("fr-FR")}
-                                  </span>
-                                )}
-                                {scrutin.closed_at && scrutin.status === "closed" && (
-                                  <span className="flex items-center gap-1">
-                                    <Calendar className="h-3 w-3" />
-                                    Clos le {new Date(scrutin.closed_at).toLocaleDateString("fr-FR")}
-                                  </span>
-                                )}
-                              </div>
+                              {!PUBLIC_VISIBILITY.scrutinSimplified && (
+                                <div className="flex flex-wrap gap-3 text-xs text-muted-foreground pt-1">
+                                  {scrutin.opened_at && (
+                                    <span className="flex items-center gap-1">
+                                      <Calendar className="h-3 w-3" />
+                                      Ouvert le {new Date(scrutin.opened_at).toLocaleDateString("fr-FR")}
+                                    </span>
+                                  )}
+                                  {scrutin.closed_at && scrutin.status === "closed" && (
+                                    <span className="flex items-center gap-1">
+                                      <Calendar className="h-3 w-3" />
+                                      Clos le {new Date(scrutin.closed_at).toLocaleDateString("fr-FR")}
+                                    </span>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           </div>
 
@@ -775,25 +782,27 @@ const Scrutin = () => {
                                   )}
                                 </div>
 
-                                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-muted/20 rounded-lg border">
-                                  {[
-                                    { label: "Votants", value: votants, color: "" },
-                                    { label: "Exprimés", value: exprimes, color: "" },
-                                    { label: "Majorité", value: majoriteAbsolue, color: "text-blue-600" },
-                                    { label: "Pour", value: pour, color: "text-green-600" },
-                                    { label: "Contre", value: contre, color: "text-red-600" },
-                                    { label: "Abstention", value: abstention, color: "" },
-                                  ].map(({ label, value, color }) => (
-                                    <div key={label} className="flex flex-col">
-                                      <span className={`text-xs text-muted-foreground uppercase font-medium ${color}`}>
-                                        {label}
-                                      </span>
-                                      <span className={`text-xl font-bold ${color}`}>{value}</span>
-                                    </div>
-                                  ))}
-                                </div>
+                                {!PUBLIC_VISIBILITY.scrutinSimplified && (
+                                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 bg-muted/20 rounded-lg border">
+                                    {[
+                                      { label: "Votants", value: votants, color: "" },
+                                      { label: "Exprimés", value: exprimes, color: "" },
+                                      { label: "Majorité", value: majoriteAbsolue, color: "text-blue-600" },
+                                      { label: "Pour", value: pour, color: "text-green-600" },
+                                      { label: "Contre", value: contre, color: "text-red-600" },
+                                      { label: "Abstention", value: abstention, color: "" },
+                                    ].map(({ label, value, color }) => (
+                                      <div key={label} className="flex flex-col">
+                                        <span className={`text-xs text-muted-foreground uppercase font-medium ${color}`}>
+                                          {label}
+                                        </span>
+                                        <span className={`text-xl font-bold ${color}`}>{value}</span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
 
-                                {!scrutin.is_secret && (
+                                {!PUBLIC_VISIBILITY.scrutinSimplified && !scrutin.is_secret && (
                                   <Collapsible
                                     open={openDetails[scrutin.id] || false}
                                     onOpenChange={() => toggleDetails(scrutin.id)}
@@ -850,7 +859,7 @@ const Scrutin = () => {
                                   </Collapsible>
                                 )}
 
-                                {scrutin.is_secret && (
+                                {!PUBLIC_VISIBILITY.scrutinSimplified && scrutin.is_secret && (
                                   <div className="text-center text-sm text-muted-foreground italic p-3 bg-muted/20 rounded-md border">
                                     <EyeOff className="h-4 w-4 inline mr-2" />
                                     Scrutin secret : le détail nominatif des votes est masqué

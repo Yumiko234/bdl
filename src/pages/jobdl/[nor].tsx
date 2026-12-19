@@ -8,6 +8,7 @@ import { BdlQRCode } from "@/components/BdlQRCode";
 import "@/styles/journal.css";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 import { safeHtml } from "@/lib/sanitize";
+import { PUBLIC_VISIBILITY } from "@/config/publicVisibility";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -589,6 +590,11 @@ const JobdlArticle = () => {
   useEffect(() => {
     const fetchEntry = async () => {
       if (!nor) {
+        setError("Publication introuvable.");
+        setLoading(false);
+        return;
+      }
+      if (PUBLIC_VISIBILITY.jobdlOnlyReglementInterieur && nor !== "RI") {
         setError("Publication introuvable.");
         setLoading(false);
         return;

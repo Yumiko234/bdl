@@ -661,42 +661,64 @@ const Scrutin = () => {
                           scrutin.status === "open" ? "border-2 border-accent" : ""
                         }`}
                       >
-                        <CardContent className="p-6 space-y-4">
-                          <div className="flex items-start justify-between">
-                            <div className="flex-1">
-                              <div className="flex items-center gap-2 mb-2 flex-wrap">
-                                <h3 className="text-2xl font-bold">{scrutin.title}</h3>
-                                <Badge variant={scrutin.status === "open" ? "default" : "secondary"}>
-                                  {scrutin.status === "open" ? "En cours" : "Terminé"}
+                        <CardContent className={PUBLIC_VISIBILITY.scrutinSimplified ? "p-6" : "p-6 space-y-4"}>
+                          <div className="flex items-center justify-between gap-3 flex-wrap">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="text-2xl font-bold">{scrutin.title}</h3>
+                              <Badge variant={scrutin.status === "open" ? "default" : "secondary"}>
+                                {scrutin.status === "open" ? "En cours" : "Terminé"}
+                              </Badge>
+                              {!PUBLIC_VISIBILITY.scrutinSimplified && scrutin.is_secret && (
+                                <Badge variant="outline" className="gap-1">
+                                  <EyeOff className="h-3 w-3" />
+                                  Secret
                                 </Badge>
-                                {!PUBLIC_VISIBILITY.scrutinSimplified && scrutin.is_secret && (
-                                  <Badge variant="outline" className="gap-1">
-                                    <EyeOff className="h-3 w-3" />
-                                    Secret
-                                  </Badge>
-                                )}
-                              </div>
-                              {!PUBLIC_VISIBILITY.scrutinSimplified && (
-                                <p className="text-muted-foreground">{scrutin.description}</p>
-                              )}
-                              {!PUBLIC_VISIBILITY.scrutinSimplified && (
-                                <div className="flex flex-wrap gap-3 text-xs text-muted-foreground pt-1">
-                                  {scrutin.opened_at && (
-                                    <span className="flex items-center gap-1">
-                                      <Calendar className="h-3 w-3" />
-                                      Ouvert le {new Date(scrutin.opened_at).toLocaleDateString("fr-FR")}
-                                    </span>
-                                  )}
-                                  {scrutin.closed_at && scrutin.status === "closed" && (
-                                    <span className="flex items-center gap-1">
-                                      <Calendar className="h-3 w-3" />
-                                      Clos le {new Date(scrutin.closed_at).toLocaleDateString("fr-FR")}
-                                    </span>
-                                  )}
-                                </div>
                               )}
                             </div>
+
+                            {PUBLIC_VISIBILITY.scrutinSimplified && scrutin.status === "closed" && votes[scrutin.id] && (() => {
+                              const v = votes[scrutin.id];
+                              const pour = v.filter((x) => x.vote === "pour").length;
+                              const contre = v.filter((x) => x.vote === "contre").length;
+                              const exprimes = pour + contre;
+                              const majoriteAbsolue = Math.floor(exprimes / 2) + 1;
+                              const estAdopte = pour >= majoriteAbsolue && exprimes > 0;
+                              return exprimes > 0 ? (
+                                <Badge
+                                  className={`text-sm py-1 px-4 ${
+                                    estAdopte
+                                      ? "bg-green-100 dark:bg-green-900/40 text-green-800 dark:text-green-300 border-green-200 dark:border-green-700 hover:bg-green-100 dark:hover:bg-green-900/40"
+                                      : "bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300 border-red-200 dark:border-red-700 hover:bg-red-100 dark:hover:bg-red-900/40"
+                                  }`}
+                                  variant="outline"
+                                >
+                                  {estAdopte ? "ADOPTÉ" : "REJETÉ"}
+                                </Badge>
+                              ) : (
+                                <Badge variant="secondary">AUCUN SUFFRAGE EXPRIMÉ</Badge>
+                              );
+                            })()}
                           </div>
+
+                          {!PUBLIC_VISIBILITY.scrutinSimplified && (
+                            <p className="text-muted-foreground">{scrutin.description}</p>
+                          )}
+                          {!PUBLIC_VISIBILITY.scrutinSimplified && (
+                            <div className="flex flex-wrap gap-3 text-xs text-muted-foreground pt-1">
+                              {scrutin.opened_at && (
+                                <span className="flex items-center gap-1">
+                                  <Calendar className="h-3 w-3" />
+                                  Ouvert le {new Date(scrutin.opened_at).toLocaleDateString("fr-FR")}
+                                </span>
+                              )}
+                              {scrutin.closed_at && scrutin.status === "closed" && (
+                                <span className="flex items-center gap-1">
+                                  <Calendar className="h-3 w-3" />
+                                  Clos le {new Date(scrutin.closed_at).toLocaleDateString("fr-FR")}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
                           {scrutin.status === "open" && user && canVote && !isPresident && (
                             <div className="flex gap-3 pt-4 border-t">
@@ -754,7 +776,7 @@ const Scrutin = () => {
                             );
                           })()}
 
-                          {scrutin.status === "closed" && votes[scrutin.id] && (() => {
+                          {!PUBLIC_VISIBILITY.scrutinSimplified && scrutin.status === "closed" && votes[scrutin.id] && (() => {
                             const currentVotes = votes[scrutin.id];
                             const pour = currentVotes.filter((v) => v.vote === "pour").length;
                             const contre = currentVotes.filter((v) => v.vote === "contre").length;

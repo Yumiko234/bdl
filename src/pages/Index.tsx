@@ -296,15 +296,6 @@ const Index = () => {
                     Découvrir le BDL
                   </Button>
                 </Link>
-                <Link to="/intranet">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-lg px-8 border-white bg-white text-black hover:bg-white/90 hover:text-primary"
-                  >
-                    Accès Intranet
-                  </Button>
-                </Link>
               </div>
             </div>
           </div>
@@ -328,38 +319,36 @@ const Index = () => {
         {/* President's Message */}
         <section className="py-16 bg-muted/30">
           <div className="container mx-auto px-4">
-            <Card className="max-w-4xl mx-auto shadow-card">
-              <CardContent className="p-8 md:p-12">
-                <div className="flex flex-col md:flex-row gap-8 items-start">
-                  <div className="flex-shrink-0">
-                    <Avatar className="w-24 h-24 shadow-elegant">
-                      {presidentProfile?.avatar && (
-                        <AvatarImage src={presidentProfile.avatar} alt={presidentProfile.name} className="object-cover" />
-                      )}
-                      <AvatarFallback className="bg-gradient-institutional text-gold text-3xl font-bold">
-                        {presidentProfile?.name ? presidentProfile.name.split(" ").map(n => n[0]).join("").slice(0, 2) : "BDL"}
-                      </AvatarFallback>
-                    </Avatar>
-                  </div>
-                  <div className="flex-1 space-y-4">
-                    <div>
-                      <h2 className="text-3xl font-bold mb-2">
-                        Message {presidentProfile?.role === 'presidente' ? 'de la Présidente' : 'du Président'}
-                      </h2>
-                      <p className="text-muted-foreground font-medium">
-                        {presidentProfile?.name
-                          ? `${presidentProfile.name}, ${presidentProfile.role === 'presidente' ? 'Présidente' : 'Président'} du BDL`
-                          : presidentProfile?.role === 'presidente' ? "Présidente du BDL" : "Président du BDL"}
-                      </p>
-                    </div>
-                    <div
-                      className="prose prose-lg max-w-none dark:prose-invert leading-relaxed"
-                      dangerouslySetInnerHTML={safeHtml(presidentMessage)}
-                    />
-                  </div>
+            <div className="max-w-4xl mx-auto border-y border-border py-8">
+              <div className="flex flex-col md:flex-row gap-8 items-start">
+                <div className="flex-shrink-0">
+                  <Avatar className="w-24 h-24 shadow-elegant">
+                    {presidentProfile?.avatar && (
+                      <AvatarImage src={presidentProfile.avatar} alt={presidentProfile.name} className="object-cover" />
+                    )}
+                    <AvatarFallback className="bg-gradient-institutional text-gold text-3xl font-bold">
+                      {presidentProfile?.name ? presidentProfile.name.split(" ").map(n => n[0]).join("").slice(0, 2) : "BDL"}
+                    </AvatarFallback>
+                  </Avatar>
                 </div>
-              </CardContent>
-            </Card>
+                <div className="flex-1 space-y-4">
+                  <div>
+                    <h2 className="text-3xl font-bold mb-2">
+                      Message {presidentProfile?.role === 'presidente' ? 'de la Présidente' : 'du Président'}
+                    </h2>
+                    <p className="text-muted-foreground font-medium">
+                      {presidentProfile?.name
+                        ? `${presidentProfile.name}, ${presidentProfile.role === 'presidente' ? 'Présidente' : 'Président'} du BDL`
+                        : presidentProfile?.role === 'presidente' ? "Présidente du BDL" : "Président du BDL"}
+                    </p>
+                  </div>
+                  <div
+                    className="prose prose-lg max-w-none dark:prose-invert leading-relaxed"
+                    dangerouslySetInnerHTML={safeHtml(presidentMessage)}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -386,30 +375,14 @@ const Index = () => {
                         onClick={() => openModal(article, 'news')}
                       >
                         <CardContent className="p-6 space-y-3">
-                          <div className="flex items-center justify-between">
-                            <Badge>{article.category}</Badge>
-                            <span className="text-sm text-muted-foreground">
-                              {new Date(article.published_at).toLocaleDateString("fr-FR")}
-                            </span>
-                          </div>
+                          <span className="text-sm text-muted-foreground">
+                            {new Date(article.published_at).toLocaleDateString("fr-FR")}
+                          </span>
                           <h3 className="text-xl font-bold">{article.title}</h3>
                           <div
                             className="text-muted-foreground line-clamp-2"
                             dangerouslySetInnerHTML={safeHtml(article.content)}
                           />
-                          {article.author_name && (
-                            <div className="flex items-center gap-2 pt-2 border-t">
-                              <Avatar className="h-6 w-6">
-                                <AvatarImage src={article.author_avatar} alt={article.author_name} />
-                                <AvatarFallback>
-                                  {article.author_name.charAt(0)}
-                                </AvatarFallback>
-                              </Avatar>
-                              <span className="text-xs text-muted-foreground">
-                                Par {article.author_name}
-                              </span>
-                            </div>
-                          )}
                         </CardContent>
                       </Card>
                     ))}
@@ -426,31 +399,15 @@ const Index = () => {
                             onClick={() => openModal(event, 'event')}
                           >
                             <CardContent className="p-6 space-y-3">
-                              <div className="flex items-center justify-between">
-                                <Badge variant="secondary">Événement</Badge>
-                                <span className="text-sm text-muted-foreground">
-                                  {new Date(event.start_date).toLocaleDateString("fr-FR")}
-                                  {event.start_time && ` · ${event.start_time}`}
-                                </span>
-                              </div>
+                              <span className="text-sm text-muted-foreground">
+                                {new Date(event.start_date).toLocaleDateString("fr-FR")}
+                                {event.start_time && ` · ${event.start_time}`}
+                              </span>
                               <h3 className="text-xl font-bold">{event.title}</h3>
                               <div
                                 className="text-muted-foreground line-clamp-2"
                                 dangerouslySetInnerHTML={safeHtml(event.description)}
                               />
-                              {event.author_name && (
-                                <div className="flex items-center gap-2 pt-2 border-t">
-                                  <Avatar className="h-6 w-6">
-                                    <AvatarImage src={event.author_avatar} alt={event.author_name} />
-                                    <AvatarFallback>
-                                      {event.author_name.charAt(0)}
-                                    </AvatarFallback>
-                                  </Avatar>
-                                  <span className="text-xs text-muted-foreground">
-                                    Par {event.author_name}
-                                  </span>
-                                </div>
-                              )}
                             </CardContent>
                           </Card>
                         ))}
@@ -482,86 +439,31 @@ const Index = () => {
             <div className="max-w-4xl mx-auto space-y-8">
 
               {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-pink-100 flex items-center justify-center shadow-sm flex-shrink-0">
-                      <Instagram className="h-5 w-5 text-pink-500" />
-                    </div>
-                    <h2 className="text-3xl font-bold">Sur Instagram</h2>
-                  </div>
-                  <p className="text-muted-foreground text-sm pl-12">
-                    Suivez-nous sur{" "}
-                    <a
-                      href="https://www.instagram.com/bdllgsaintandre"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-primary font-semibold hover:underline"
-                    >
-                      @bdllgsaintandre
-                    </a>
-                  </p>
-                </div>
-
+              <div className="flex items-center gap-2">
+                <Instagram className="h-5 w-5 text-muted-foreground" />
+                <h2 className="text-2xl font-bold">Sur Instagram</h2>
                 <a
                   href="https://www.instagram.com/bdllgsaintandre"
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="text-sm text-primary font-medium hover:underline ml-2"
                 >
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    className="gap-2 border-pink-200 hover:border-pink-300 hover:bg-pink-50/50 transition-colors text-pink-600"
-                  >
-                    <Instagram className="h-3.5 w-3.5" />
-                    Voir le profil
-                    <ExternalLink className="h-3 w-3 text-muted-foreground" />
-                  </Button>
+                  @bdllgsaintandre
                 </a>
-              </div>
-
-              {/* Info sur les bloqueurs */}
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-muted/50 border border-border text-xs text-muted-foreground">
-                <Instagram className="h-4 w-4 flex-shrink-0 mt-0.5 text-pink-400" />
-                <p>
-                  Les publications sont chargées directement depuis Instagram. Si elles n'apparaissent pas,
-                  vérifiez que votre bloqueur de publicités est désactivé ou{" "}
-                  <a
-                    href="https://www.instagram.com/bdllgsaintandre"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-semibold underline"
-                  >
-                    consultez notre profil directement
-                  </a>
-                  .
-                </p>
               </div>
 
               {/* Grille des deux posts */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {INSTAGRAM_POSTS.map((post, index) => (
-                  <Card key={index} className="shadow-card overflow-hidden">
-                    <CardContent className="p-5 space-y-3">
-                      {/* Badge */}
-                      <div className="flex items-center gap-2">
-                        {post.isPinned ? (
-                          <Badge className="gap-1.5 bg-accent text-secondary font-semibold shadow-sm">
-                            <Pin className="h-3 w-3" />
-                            Post épinglé
-                          </Badge>
-                        ) : (
-                          <Badge className="gap-1.5 border border-pink-100 bg-pink-50 text-pink-700 font-medium">
-                            <Instagram className="h-3 w-3" />
-                            Dernier post
-                          </Badge>
-                        )}
-                      </div>
-
-                      {/* Embed */}
-                      <InstagramEmbed post={post} />
-                    </CardContent>
-                  </Card>
+                  <div key={index}>
+                    {post.isPinned && (
+                      <Badge className="gap-1.5 mb-2 bg-accent text-secondary font-semibold">
+                        <Pin className="h-3 w-3" />
+                        Post épinglé
+                      </Badge>
+                    )}
+                    <InstagramEmbed post={post} />
+                  </div>
                 ))}
               </div>
 
@@ -580,36 +482,30 @@ const Index = () => {
                   description: "Accédez à la salle de conférence du BDL",
                   icon: Headphones,
                   link: "/conference",
-                  gradient: "gradient-institutional",
                 },
                 {
                   title: "Scrutins",
                   description: "Suivez les résultats des votes du Bureau",
                   icon: Vote,
                   link: "/scrutin",
-                  gradient: "gradient-gold",
                 },
                 {
                   title: "JoBDL",
                   description: "Consultez le Journal officiel du Bureau des Lycéens",
                   icon: FileText,
                   link: "/jo",
-                  gradient: "gradient-institutional",
                 },
                 {
                   title: "Certificat",
                   description: "Vérifiez la validité d'un certificat émis par le Bureau",
                   icon: BookUser,
                   link: "/certificat-verif",
-                  gradient: "gradient-gold",
                 },
               ].map((item, index) => (
                 <Link key={index} to={item.link}>
-                  <Card className="group h-full hover:shadow-elegant transition-all duration-300 hover:-translate-y-2 cursor-pointer">
+                  <Card className="h-full hover:bg-muted/40 transition-colors cursor-pointer">
                     <CardContent className="p-6 text-center space-y-4">
-                      <div
-                        className={`w-16 h-16 mx-auto rounded-full ${item.gradient} flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300`}
-                      >
+                      <div className="w-16 h-16 mx-auto rounded-full bg-muted flex items-center justify-center text-primary">
                         <item.icon className="h-8 w-8" />
                       </div>
                       <div>

@@ -91,7 +91,7 @@ const Navigation = () => {
     <header className="sticky top-0 z-50 w-full">
       <nav className="bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 border-b border-border">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-16 md:h-20">
 
             {/* Logo */}
             <Link to="/" className="flex items-center gap-3 shrink-0">
@@ -181,7 +181,7 @@ const Navigation = () => {
 
       {/* Menu mobile — overlay plein écran */}
       {isMenuOpen && (
-        <div className="xl:hidden fixed inset-0 top-20 z-40 bg-background overflow-y-auto border-t">
+        <div className="xl:hidden fixed inset-0 top-16 md:top-20 z-40 bg-background overflow-y-auto border-t">
           <div className="px-4 py-4 space-y-1">
             {navItems.map((item) => (
               <Link key={item.path} to={item.path} onClick={() => setIsMenuOpen(false)} aria-current={location.pathname === item.path ? "page" : undefined}>

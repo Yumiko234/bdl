@@ -139,10 +139,8 @@ const Idees = () => {
       {/* Hero */}
       <div className="bg-gradient-to-br from-primary/8 via-background to-background border-b">
         <div className="container mx-auto px-4 py-12 max-w-3xl">
-          <div className="flex items-center gap-4 mb-3">
-            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center">
-              <Lightbulb className="h-6 w-6 text-primary" />
-            </div>
+          <div className="flex items-center gap-3 mb-3">
+            <Lightbulb className="h-6 w-6 text-primary" />
             <div>
               <h1 className="text-3xl font-bold tracking-tight">Boîte à idées</h1>
               <p className="text-sm text-muted-foreground">Bureau des Lycéens · Saint-André</p>

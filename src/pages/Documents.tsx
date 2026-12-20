@@ -207,7 +207,7 @@ const Documents = () => {
                                   </div>
                                 </div>
                                 {doc.file_url && (
-                                  <div className="flex gap-2 flex-wrap">
+                                  <div className="flex items-center gap-3 flex-wrap">
                                     <Button
                                       variant="outline"
                                       size="sm"
@@ -224,15 +224,13 @@ const Documents = () => {
                                       <Eye className="h-4 w-4" />
                                       Aperçu
                                     </Button>
-                                    <Button
-                                      variant="outline"
-                                      size="sm"
-                                      className="gap-1.5"
+                                    <button
                                       onClick={() => handleDownload(doc.file_url!, doc.title)}
+                                      className="text-sm text-muted-foreground hover:text-foreground underline underline-offset-2 flex items-center gap-1"
                                     >
-                                      <Download className="h-4 w-4" />
+                                      <Download className="h-3.5 w-3.5" />
                                       Télécharger
-                                    </Button>
+                                    </button>
                                   </div>
                                 )}
                               </div>

@@ -99,6 +99,17 @@ const compareNames = (a: VoteData, b: VoteData) => {
   return (a.profiles.full_name ?? "").localeCompare(b.profiles.full_name ?? "", "fr", { sensitivity: "base" });
 };
 
+const computeScrutinResult = (voteList: VoteData[]) => {
+  const pour = voteList.filter((v) => v.vote === "pour").length;
+  const contre = voteList.filter((v) => v.vote === "contre").length;
+  const abstention = voteList.filter((v) => v.vote === "abstention").length;
+  const votants = pour + contre + abstention;
+  const exprimes = pour + contre;
+  const majoriteAbsolue = Math.floor(exprimes / 2) + 1;
+  const estAdopte = pour >= majoriteAbsolue && exprimes > 0;
+  return { pour, contre, abstention, votants, exprimes, majoriteAbsolue, estAdopte };
+};
+
 const sortVoters = (list: VoteData[], sort: VoteSort): VoteData[] =>
   [...list].sort((a, b) => {
     // 1. L'Exécutif toujours en haut, dans l'ordre vice_president → communication_manager2
@@ -677,12 +688,7 @@ const Scrutin = () => {
                             </div>
 
                             {PUBLIC_VISIBILITY.scrutinSimplified && scrutin.status === "closed" && votes[scrutin.id] && (() => {
-                              const v = votes[scrutin.id];
-                              const pour = v.filter((x) => x.vote === "pour").length;
-                              const contre = v.filter((x) => x.vote === "contre").length;
-                              const exprimes = pour + contre;
-                              const majoriteAbsolue = Math.floor(exprimes / 2) + 1;
-                              const estAdopte = pour >= majoriteAbsolue && exprimes > 0;
+                              const { exprimes, estAdopte } = computeScrutinResult(votes[scrutin.id]);
                               return exprimes > 0 ? (
                                 <Badge
                                   className={`text-sm py-1 px-4 ${
@@ -777,14 +783,7 @@ const Scrutin = () => {
                           })()}
 
                           {!PUBLIC_VISIBILITY.scrutinSimplified && scrutin.status === "closed" && votes[scrutin.id] && (() => {
-                            const currentVotes = votes[scrutin.id];
-                            const pour = currentVotes.filter((v) => v.vote === "pour").length;
-                            const contre = currentVotes.filter((v) => v.vote === "contre").length;
-                            const abstention = currentVotes.filter((v) => v.vote === "abstention").length;
-                            const votants = pour + contre + abstention;
-                            const exprimes = pour + contre;
-                            const majoriteAbsolue = Math.floor(exprimes / 2) + 1;
-                            const estAdopte = pour >= majoriteAbsolue && exprimes > 0;
+                            const { pour, contre, abstention, votants, exprimes, majoriteAbsolue, estAdopte } = computeScrutinResult(votes[scrutin.id]);
 
                             return (
                               <div className="pt-4 border-t space-y-4">
